@@ -1,0 +1,10 @@
+﻿snapshot_id,period,period_type,start_date,end_date,geography,market_units,units_rounded,status,extraction_date,source_id,coverage_source_id,five_units_calc,five_pct_calc,other_units_calc,notes
+R22,FY22,fiscal_year,2021-04-01,2022-03-31,IN,231338,False,original_subset,2022-04-03,M01,M01,,,,Only four selected OEMs itemised. Hero Electric excluded from Hero MotoCorp.
+C22,FY22,fiscal_year,2021-04-01,2022-03-31,IN,252900,True,context_only,,M02,M02,,,,"Rounded high-speed VAHAN series, use with C23."
+C23,FY23,fiscal_year,2022-04-01,2023-03-31,IN,728300,True,context_only,,M02,M02,,,,"Shares reported, volumes not inferred."
+R24,FY24,fiscal_year,2023-04-01,2024-03-31,IN,948518,False,main,2025-04-03,M03,M03,747205,78.776049,201313,"FY25 release, FY24 comparison."
+R25A,FY25,fiscal_year,2024-04-01,2025-03-31,IN,1149422,False,superseded,2025-04-03,M03,M03,992009,86.30503,157413,Use only to audit the FY25 revision or to pair with R24.
+R25,FY25,fiscal_year,2024-04-01,2025-03-31,IN,1150790,False,main,2026-04-02,M04,M05,993311,86.315575,157479,"FY26 release, FY25 comparison. Coverage from M05."
+R26,FY26,fiscal_year,2025-04-01,2026-03-31,IN,1401818,False,main,2026-04-02,M04,M05,1178665,84.081172,223153,Pair with R25. Coverage from M05.
+OCT26,2026-10,month,2026-10-01,2026-10-31,IN,224064,False,monthly,,M08,M08,183470,81.882855,40594,Separate short-term snapshot.
+NOV26,2026-11,month,2026-11-01,2026-11-30,IN,223858,False,monthly,2026-12-04,M09,M09,180805,80.767719,43053,"Separate short-term snapshot. Greaves at 12,680 exceeded Ola."

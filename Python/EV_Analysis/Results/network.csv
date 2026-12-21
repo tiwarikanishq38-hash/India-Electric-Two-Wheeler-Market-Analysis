@@ -1,0 +1,16 @@
+﻿network_id,maker_id,source_id,geography,as_of,metric,reported_count,qualifier,scope
+N100,TVS,N01,IN,2026-06-25,sales and service touchpoints,3300,>,iQube
+N101,TVS,N01,IN,2026-06-25,cities,3000,>,iQube
+N102,BJA,N02,IN,2026-10-27,exclusive stores,550,+,Chetak
+N103,BJA,N02,IN,2026-10-27,cities,850,>,Includes shared stores
+N104,BJA,N03,IN,,dealerships,4000,+,Website counter
+N105,BJA,N03,IN,,service centres,4000,+,Website counter
+N106,ATH,N04,IN,2026-03-31,experience centres,700,=,Fiscal year end
+N107,ATH,N04,IN,2026-03-31,service centres,548,=,Fiscal year end
+N108,OLA,N05,IN,2026-11-08,dealer partners,255,=,"Dealers are entities, not outlets"
+N109,OLA,N05,IN,2026-11-08,dealer stores,319,=,Dealer transition
+N110,OLA,N06,IN,,service centres,590,=,Conflicts with N07
+N111,OLA,N07,IN,,service centres,780,=,Conflicts with N06
+N112,HMC,N08,IN,2026-09-30,dealerships,778,=,VIDA only
+N113,HMC,N08,IN,2026-09-30,cities,475,=,VIDA only
+N114,HMC,N09,IN,,sales and service outlets,770,+,No service-only split

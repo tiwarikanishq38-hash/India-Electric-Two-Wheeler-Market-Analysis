@@ -1,0 +1,25 @@
+﻿test,observed,expected,status
+Database integrity,ok,ok,PASS
+Complete state-year keys,144,144,PASS
+Annual totals vs Python,0,0,PASS
+Growth vs Python,0,0,PASS
+Market and adoption components vs Python,0,0,PASS
+Matched months vs Phase III,0,0,PASS
+Matched markets,17,17,PASS
+Model ranks vs Python,0,0,PASS
+Panel coverage,36,36,PASS
+Shares vs Python,0,0,PASS
+Main concentration totals,0,0,PASS
+Unresolved coverage difference retained,2271,2271,PASS
+One reference per manufacturer,5,5,PASS
+Total variant count,46,46,PASS
+Distinct priced variants,37,37,PASS
+Six invoice totals,6,6,PASS
+Explicit grant reversals,0,0,PASS
+Network rows preserved,15,15,PASS
+Nine three-grant comparisons,9,9,PASS
+Savings vs all 27 Python cases,0,0,PASS
+Sensitivity cases,19,19,PASS
+Sensitivity vs recalculation,0,0,PASS
+Price scenarios,4,4,PASS
+Issuer scopes and periods,8,8,PASS

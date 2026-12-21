@@ -1,0 +1,47 @@
+﻿variant_id,maker_id,model,vehicle_type,spec_vintage,battery_kwh,battery_design,design_source_id,claimed_range_km,range_basis,top_speed_kmh,charge_start_pct,charge_end_pct,charge_minutes,charge_source_id,warranty_id,source_id,notes,battery_technology,technology_source_id
+TV01,TVS,Orbiter V1,scooter,published_variant,1.8,fixed,T03,86,IDC,68,0,80,140,T03,ORB1,T03,650 W. T04 differs on speed.,Lithium-ion NMC,T03
+TV02,TVS,Orbiter V2,scooter,published_variant,3.1,fixed,T03,158,IDC,68,0,80,250,T03,ORB2,T03,650 W. 34 L storage per T04.,Lithium-ion NMC,T03
+TV03,TVS,iQube 2.3,scooter,published_variant,2.3,fixed,T02,114,IDC,68,10,80,145,T01,IQ23,T01,LCD and 30 L storage per P01.,Lithium-ion NMC,T02
+TV04,TVS,iQube 3.1,scooter,published_variant,3.1,fixed,T02,123,IDC,82,10,80,210,T01,IQ50,T01,TFT display.,Lithium-ion NMC,T02
+TV05,TVS,iQube 3.5,scooter,published_variant,3.5,fixed,T02,145,IDC,82,10,80,225,T01,IQ50,T01,Standard version.,Lithium-ion NMC,T02
+TV06,TVS,iQube S 4.7,scooter,published_variant,4.7,fixed,T02,175,IDC,82,10,80,195,T01,IQ47,T01,Specific mileage cap pending.,Lithium-ion NMC,T02
+TV07,TVS,iQube ST 5.3,scooter,published_variant,5.3,fixed,T02,212,IDC,82,10,80,240,T01,IQ50,T01,Non-Android Auto edition.,Lithium-ion NMC,T02
+TV08,TVS,TVS X launch,scooter,launch_2023,,,,,unresolved,105,,,,,TVX,T05,Historical crossover. T07 gives a 118 km riding estimate only.,,
+BJ01,BJA,Chetak C2501,scooter,published_variant,2.5,fixed,P01,113,IDC,60,0,80,145,B01,CH,B01,25 L storage. Metal body.,Lithium-ion,B04
+BJ02,BJA,Chetak C3001,scooter,published_variant,3,,,131,manufacturer,70,0,80,175,B02,CH,B02,Use C-prefix when matching.,Lithium-ion,B04
+BJ03,BJA,Chetak C3503,scooter,published_variant,3.5,,,151,manufacturer,70,0,80,205,B03,CH,B03,750 W external charger.,Lithium-ion,B04
+BJ04,BJA,Chetak C3502,scooter,published_variant,3.5,,,153,manufacturer,80,0,80,205,B03,CH,B03,750 W external charger.,Lithium-ion,B04
+BJ05,BJA,Chetak C3501,scooter,published_variant,3.5,,,153,manufacturer,80,0,80,180,B03,CH,B03,950 W onboard charger and touchscreen.,Lithium-ion,B04
+AT01,ATH,Konarc S 100,scooter,published_variant,2.1,fixed,A05,100,IDC,70,0,80,240,A01,KON,A01,"450 W standard. 120 min with combined charging. LFP per Elara report discussion of EL platform, no inference on cell life.",LFP (secondary report),P01
+AT02,ATH,Konarc S 125,scooter,published_variant,2.7,fixed,A05,125,IDC,70,0,80,270,A01,KON,A01,"450 W standard. LFP per Elara report discussion of EL platform, no inference on cell life.",LFP (secondary report),P01
+AT03,ATH,Konarc S 161,scooter,published_variant,3.5,fixed,A05,161,IDC,70,0,80,340,A01,KON,A01,"450 W standard. LFP per Elara report discussion of EL platform, no inference on cell life.",LFP (secondary report),P01
+AT04,ATH,Rizta S 123 Mono,scooter,published_variant,,fixed,A05,123,IDC,80,0,80,360,A02,RIZ,A02,2.7 or 2.9 kWh. City listing does not identify which. Short-range home time.,,
+AT05,ATH,Rizta Z 123 Mono,scooter,published_variant,,fixed,A05,123,IDC,80,0,80,360,A02,RIZ,A02,2.7 or 2.9 kWh. Same pack ambiguity.,,
+AT06,ATH,Rizta S 161,scooter,published_variant,3.5,fixed,A05,161,IDC,80,0,80,205,A02,RIZ,A02,Current long-range specification.,,
+AT07,ATH,Rizta Z 161,scooter,published_variant,3.5,fixed,A05,161,IDC,80,0,80,205,A02,RIZ,A02,Current long-range specification.,,
+AT08,ATH,450S 122,scooter,published_variant,2.9,fixed,A05,122,certified,90,0,80,330,A03,A450,A03,5.4 kW peak.,,
+AT09,ATH,450S 161,scooter,published_variant,3.7,fixed,A05,161,certified,90,0,80,270,A03,A450,A03,5.4 kW peak.,,
+AT10,ATH,450X 126 Mono,scooter,published_variant,2.9,fixed,A05,126,certified,90,0,80,180,A03,A450,A03,6.4 kW peak.,,
+AT11,ATH,450X 161 Mono,scooter,published_variant,3.7,fixed,A05,161,certified,90,0,80,270,A03,A450,A03,6.4 kW peak.,,
+AT12,ATH,450 Apex,scooter,published_variant,3.7,fixed,A05,157,certified,100,0,80,270,A03,A450,A03,7 kW peak.,,
+AT13,ATH,Rizta S 159 Mono,scooter,earlier_sheet,3.7,fixed,A05,159,IDC,80,0,80,270,A04,RIZOLD,A04,"Earlier version, also listed by P09.",,
+AT14,ATH,Rizta Z 159 Mono,scooter,earlier_sheet,3.7,fixed,A05,159,IDC,80,0,80,270,A04,RIZOLD,A04,"Earlier version, also listed by P09.",,
+OL01,OLA,S1 X 2,scooter,published_variant,2,fixed,O02,108,IDC,101,0,80,270,O08,OS,O01,Third-party 0–80% time.,,
+OL02,OLA,S1 X 3,scooter,published_variant,3,fixed,O02,176,IDC,115,,,,,OS,O01,O08 lists 7.15 h ambiguously.,,
+OL03,OLA,S1 X 4,scooter,published_variant,4,fixed,O02,242,IDC,123,0,80,270,O08,OS,O01,Third-party 0–80% time.,,
+OL04,OLA,S1 X+ 4,scooter,published_variant,4,fixed,O02,242,IDC,125,0,80,270,O08,OS,O01,Third-party 0–80% time.,,
+OL05,OLA,S1 X+ 5.2,scooter,published_variant,5.2,fixed,O02,320,IDC,125,,,,,OS,O07,"4680 cell, 11 kW. Launch promotion expired.",,
+OL06,OLA,S1 Pro 3,scooter,published_variant,3,fixed,O02,176,IDC,117,,,,,OS,O01,No time taken from the 4 kWh comparison column.,,
+OL07,OLA,S1 Pro 4,scooter,published_variant,4,fixed,O02,242,IDC,125,0,80,290,O04,OS,O01,11 kW peak per O04.,,
+OL08,OLA,S1 Pro+ 4,scooter,published_variant,4,fixed,O02,242,IDC,128,0,80,290,O04,OS,O01,13 kW peak per O04.,,
+OL09,OLA,S1 Pro+ 5.2,scooter,published_variant,5.2,fixed,O02,320,IDC,130,0,80,270,O04,OS,O01,13 kW peak per O04.,,
+OL10,OLA,Roadster X 2.5,motorcycle,published_variant,2.5,,,140,IDC,105,0,80,372,O05,OR,O05,7 kW peak. Charging per brochure.,,
+OL11,OLA,Roadster X 3.5,motorcycle,published_variant,3.5,,,196,IDC,118,0,80,276,O05,OR,O05,7 kW peak. Charging per brochure.,,
+OL12,OLA,Roadster X 4.5,motorcycle,published_variant,4.5,,,252,IDC,118,,,,,OR,O05,4.9 h brochure vs 5.9 h page O06.,,
+OL13,OLA,Roadster X+ 4.5,motorcycle,published_variant,4.5,,,252,IDC,125,,,,,OR,O05,4.9 h brochure vs 5.9 h page O06.,,
+OL14,OLA,Roadster X+ 9.1,motorcycle,published_variant,9.1,,,500,IDC,125,0,80,480,O05,OR,O05,Up to 500 km. Listing is not proof of delivery.,,
+HM01,HMC,VX2 Go 2.2,scooter,published_variant,2.2,removable,H01,93,certified,70,0,80,187,H03,VX,H01,One removable pack. Earlier H05 lists 92 km.,,
+HM02,HMC,VX2 Go 3.1 FB,scooter,published_variant,3.1,fixed,H06,,unresolved,70,,,,,VX,H01,Fixed per H06. H01 gives 127 and 128 km.,,
+HM03,HMC,VX2 Go 3.4,scooter,published_variant,3.4,removable,H01,146,certified,70,0,80,284,H03,VX,H01,Two removable packs. Eco and Ride.,,
+HM04,HMC,VX2 Plus 3.4,scooter,published_variant,3.4,removable,H01,146,certified,80,0,80,284,H03,VX,H01,Sport mode. Earlier H05 lists 142 km.,,
+HM05,HMC,VX2 Plus 4.4,scooter,published_variant,4.4,removable,H01,187,certified,90,0,80,197,H03,VX,H01,Two removable packs. 1 kW Zap charger.,,

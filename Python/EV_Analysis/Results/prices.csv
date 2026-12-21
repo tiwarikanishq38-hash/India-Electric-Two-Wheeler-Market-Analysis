@@ -1,0 +1,48 @@
+﻿price_id,variant_id,source_id,city,listing_month,access_date,price_basis,inr,per_km_inr,comparison_role,dec_reference,band_inr,incentives
+Q01,BJ01,P01,Bengaluru,2026-12,2026-12-19,listed_ex_showroom,99802,,primary_listing,True,<100000,unconfirmed
+Q02,AT01,P01,Bengaluru,2026-12,2026-12-19,listed_ex_showroom,99999,,primary_listing,True,<100000,unconfirmed
+Q03,HM01,P01,Bengaluru,2026-12,2026-12-19,listed_ex_showroom,104999,,primary_listing,True,100000–124999,unconfirmed
+Q04,TV03,P01,Bengaluru,2026-12,2026-12-19,listed_ex_showroom,113060,,primary_listing,True,100000–124999,unconfirmed
+Q05,OL01,P02,Bengaluru,2026-12,2026-12-19,listed_ex_showroom,91999,,alternate,False,<100000,unconfirmed
+Q06,TV03,P03,Bengaluru,2026-12,2026-12-19,listed_ex_showroom,118060,,alternate,False,100000–124999,unconfirmed
+Q07,TV04,P03,Bengaluru,2026-12,2026-12-19,listed_ex_showroom,135738,,supplementary,False,125000–149999,unconfirmed
+Q08,TV05,P03,Bengaluru,2026-12,2026-12-19,listed_ex_showroom,145086,,supplementary,False,125000–149999,unconfirmed
+Q09,TV07,P04,Bengaluru,2026-08,2026-12-19,listed_ex_showroom,175384,,supplementary,False,150000+,unconfirmed
+Q10,TV01,P05,Bengaluru,2026-12,2026-12-19,listed_ex_showroom,105150,,supplementary,False,100000–124999,unconfirmed
+Q11,TV02,P05,Bengaluru,2026-12,2026-12-19,listed_ex_showroom,116330,,supplementary,False,100000–124999,unconfirmed
+Q12,BJ01,P06,Bengaluru,2026-08,2026-12-19,listed_ex_showroom,104802,,alternate,False,100000–124999,unconfirmed
+Q13,BJ02,P07,Bengaluru,2026-08,2026-12-19,listed_ex_showroom,119270,,supplementary,False,100000–124999,unconfirmed
+Q14,BJ03,P07,Bengaluru,2026-08,2026-12-19,listed_ex_showroom,129157,,supplementary,False,125000–149999,unconfirmed
+Q15,BJ04,P07,Bengaluru,2026-08,2026-12-19,listed_ex_showroom,144939,,supplementary,False,125000–149999,unconfirmed
+Q16,BJ05,P07,Bengaluru,2026-08,2026-12-19,listed_ex_showroom,157140,,supplementary,False,150000+,unconfirmed
+Q17,AT01,P08,Bengaluru,2026-12,2026-12-19,listed_ex_showroom,99999,,alternate,False,<100000,unconfirmed
+Q18,AT02,P08,Bengaluru,2026-12,2026-12-19,listed_ex_showroom,121999,,supplementary,False,100000–124999,unconfirmed
+Q19,AT03,P08,Bengaluru,2026-12,2026-12-19,listed_ex_showroom,144999,,supplementary,False,125000–149999,unconfirmed
+Q20,AT04,P09,Bengaluru,2026-12,2026-12-19,listed_ex_showroom,121999,,supplementary,False,100000–124999,unconfirmed
+Q21,AT05,P09,Bengaluru,2026-12,2026-12-19,listed_ex_showroom,136999,,supplementary,False,125000–149999,unconfirmed
+Q22,AT13,P09,Bengaluru,2026-12,2026-12-19,listed_ex_showroom,144999,,supplementary,False,125000–149999,unconfirmed
+Q23,AT14,P09,Bengaluru,2026-12,2026-12-19,listed_ex_showroom,156999,,supplementary,False,150000+,unconfirmed
+Q24,AT10,P10,Bengaluru,2026-08,2026-12-19,listed_ex_showroom,152499,,supplementary,False,150000+,unconfirmed
+Q25,AT11,P10,Bengaluru,2026-08,2026-12-19,listed_ex_showroom,162999,,supplementary,False,150000+,unconfirmed
+Q26,HM01,P11,Bengaluru,2026-12,2026-12-19,listed_ex_showroom,119990,,alternate,False,100000–124999,unconfirmed
+Q27,HM02,P11,Bengaluru,2026-12,2026-12-19,listed_ex_showroom,130990,,supplementary,False,125000–149999,unconfirmed
+Q28,HM03,P11,Bengaluru,2026-12,2026-12-19,listed_ex_showroom,140990,,supplementary,False,125000–149999,unconfirmed
+Q29,HM04,P11,Bengaluru,2026-12,2026-12-19,listed_ex_showroom,150999,,supplementary,False,150000+,unconfirmed
+Q30,HM05,P11,Bengaluru,2026-12,2026-12-19,listed_ex_showroom,165990,,supplementary,False,150000+,unconfirmed
+Q31,OL10,P12,Bengaluru,2026-08,2026-12-19,listed_ex_showroom,93560,,supplementary,False,<100000,unconfirmed
+Q32,OL11,P12,Bengaluru,2026-08,2026-12-19,listed_ex_showroom,99999,,supplementary,False,<100000,unconfirmed
+Q33,OL12,P12,Bengaluru,2026-08,2026-12-19,listed_ex_showroom,101560,,supplementary,False,100000–124999,unconfirmed
+Q34,OL01,P13,Bengaluru,2026-08,2026-12-19,listed_ex_showroom,84999,,alternate,False,<100000,unconfirmed
+Q35,OL02,P13,Bengaluru,2026-08,2026-12-19,listed_ex_showroom,98999,,alternate,False,<100000,unconfirmed
+Q36,OL03,P13,Bengaluru,2026-08,2026-12-19,listed_ex_showroom,114999,,alternate,False,100000–124999,unconfirmed
+Q37,OL01,O01,Bengaluru,,2026-12-19,listed_ex_showroom,89999,,primary_listing,True,<100000,before separately displayed discounts
+Q38,OL02,O01,Bengaluru,,2026-12-19,listed_ex_showroom,103999,,primary_listing,False,100000–124999,before separately displayed discounts
+Q39,OL03,O01,Bengaluru,,2026-12-19,listed_ex_showroom,119999,,primary_listing,False,100000–124999,before separately displayed discounts
+Q40,OL04,O01,Bengaluru,,2026-12-19,listed_ex_showroom,124999,,primary_listing,False,100000–124999,before separately displayed discounts
+Q41,OL06,O01,Bengaluru,,2026-12-19,listed_ex_showroom,129999,,primary_listing,False,125000–149999,before separately displayed discounts
+Q42,OL07,O01,Bengaluru,,2026-12-19,listed_ex_showroom,149999,,primary_listing,False,125000–149999,before separately displayed discounts
+Q43,OL08,O01,Bengaluru,,2026-12-19,listed_ex_showroom,159999,,primary_listing,False,150000+,before separately displayed discounts
+Q44,OL09,O01,Bengaluru,,2026-12-19,listed_ex_showroom,174999,,primary_listing,False,150000+,before separately displayed discounts
+Q45,TV08,T05,Bengaluru,2023-08,2026-12-19,introductory_ex_showroom,249990,,historical,False,,"no FAME, portable charger separate"
+Q46,HM03,H04,Delhi,2025-11,2026-12-19,effective_after_offers,102000,,historical,False,,net of offers and subsidies
+Q47,HM03,H04,Delhi,2025-11,2026-12-19,BaaS_upfront,60000,0.9,historical,False,,net of offers and subsidies

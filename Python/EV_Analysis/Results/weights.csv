@@ -1,0 +1,8 @@
+﻿metric,base,scale,momentum,ecosystem,demand,no_charging,no_oem
+units,30,50,15,20,40,35,30
+adoption,20,15,15,15,25,20,20
+annual_gain,15,10,25,10,20,15,15
+recent_gain,10,5,25,10,15,10,15
+income,10,10,5,20,0,15,10
+charging,10,5,10,20,0,0,10
+largest_named,5,5,5,5,0,5,0

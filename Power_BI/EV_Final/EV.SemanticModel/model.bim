@@ -1,0 +1,727 @@
+{
+  "name": "EV",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Market",
+        "columns": [
+          {
+            "name": "FY",
+            "dataType": "string",
+            "sourceColumn": "FY",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Units",
+            "dataType": "int64",
+            "sourceColumn": "Units",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total2W",
+            "dataType": "int64",
+            "sourceColumn": "Total2W",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Growth",
+            "dataType": "double",
+            "sourceColumn": "Growth",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "GainPP",
+            "dataType": "double",
+            "sourceColumn": "GainPP",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Registrations",
+            "expression": "SUM(Market[Units])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "EV penetration",
+            "expression": "DIVIDE([Registrations], SUM(Market[Total2W]))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "YoY growth",
+            "expression": "SELECTEDVALUE(Market[Growth])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Annual gain",
+            "expression": "SELECTEDVALUE(Market[GainPP])",
+            "formatString": "+0.00\" pp\";-0.00\" pp\";0.00\" pp\""
+          },
+          {
+            "name": "Panel registrations",
+            "expression": "VAR latestFY = MAXX(VALUES(Market[FY]), Market[FY]) RETURN CALCULATE([Registrations], Market[FY] = latestFY)",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Panel adoption",
+            "expression": "VAR latestFY = MAXX(VALUES(Market[FY]), Market[FY]) RETURN CALCULATE([EV penetration], Market[FY] = latestFY)",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Panel growth",
+            "expression": "VAR latestFY = MAXX(VALUES(Market[FY]), Market[FY]) RETURN CALCULATE([YoY growth], Market[FY] = latestFY)",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Panel gain",
+            "expression": "VAR latestFY = MAXX(VALUES(Market[FY]), Market[FY]) RETURN CALCULATE([Annual gain], Market[FY] = latestFY)",
+            "formatString": "+0.00\" pp\";-0.00\" pp\";0.00\" pp\""
+          },
+          {
+            "name": "FY26 electric units",
+            "expression": "CALCULATE([Registrations], REMOVEFILTERS(Market), Market[FY] = \"FY26\")",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "FY26 electric share",
+            "expression": "CALCULATE([EV penetration], REMOVEFILTERS(Market), Market[FY] = \"FY26\")",
+            "formatString": "0.00%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Market",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Rows = Json.Document(Binary.FromText(\"W3siRlkiOiAiRlkyMyIsICJVbml0cyI6IDc2MTgxNCwgIlRvdGFsMlciOiAxNjY0MDEzNiwgIkdyb3d0aCI6IG51bGwsICJHYWluUFAiOiBudWxsfSwgeyJGWSI6ICJGWTI0IiwgIlVuaXRzIjogMTAwMDQ3NCwgIlRvdGFsMlciOiAxODE5MzQyMCwgIkdyb3d0aCI6IDAuMzEzMjc4NTY5MzA5NTY5LCAiR2FpblBQIjogMC45MjA5MjYzMDg2ODQxMjA2fSwgeyJGWSI6ICJGWTI1IiwgIlVuaXRzIjogMTIxMDg3MiwgIlRvdGFsMlciOiAxOTU5MTY1MiwgIkdyb3d0aCI6IDAuMjEwMjk4MzE4NTk2OTg1MDMsICJHYWluUFAiOiAwLjY4MTQ1Mjc1MTg5MzQ3NTd9LCB7IkZZIjogIkZZMjYiLCAiVW5pdHMiOiAxNDY3ODE0LCAiVG90YWwyVyI6IDIyMTYzMzQ4LCAiR3Jvd3RoIjogMC4yMTIxOTU4MzkwMzE3MDYwOCwgIkdhaW5QUCI6IDAuNDQyMTU4MDI5OTA4Mjk3Mn1d\", BinaryEncoding.Base64)),",
+                "    Data = Table.FromRecords(Rows),",
+                "    Typed = Table.TransformColumnTypes(Data, {{\"FY\", type text}, {\"Units\", Int64.Type}, {\"Total2W\", Int64.Type}, {\"Growth\", type number}, {\"GainPP\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Brands",
+        "columns": [
+          {
+            "name": "FY",
+            "dataType": "string",
+            "sourceColumn": "FY",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Maker",
+            "dataType": "string",
+            "sourceColumn": "Maker",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Units",
+            "dataType": "int64",
+            "sourceColumn": "Units",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "National",
+            "dataType": "int64",
+            "sourceColumn": "National",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ChangePP",
+            "dataType": "double",
+            "sourceColumn": "ChangePP",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Brand units",
+            "expression": "SUM(Brands[Units])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "National share",
+            "expression": "IF(HASONEVALUE(Brands[FY]), DIVIDE([Brand units], MAX(Brands[National])))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Share shift",
+            "expression": "SELECTEDVALUE(Brands[ChangePP])",
+            "formatString": "+0.00\" pp\";-0.00\" pp\";0.00\" pp\""
+          },
+          {
+            "name": "Latest combined share",
+            "expression": "VAR latestFY = MAXX(VALUES(Brands[FY]), Brands[FY]) RETURN CALCULATE([National share], Brands[FY] = latestFY)",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Latest volume",
+            "expression": "VAR latestFY = MAXX(VALUES(Brands[FY]), Brands[FY]) RETURN CALCULATE([Brand units], Brands[FY] = latestFY)",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "FY26 five makers",
+            "expression": "CALCULATE([National share], REMOVEFILTERS(Brands), Brands[FY] = \"FY26\")",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "FY26 share",
+            "expression": "CALCULATE([National share], Brands[FY] = \"FY26\")",
+            "formatString": "0.00%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Brands",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Rows = Json.Document(Binary.FromText(\"W3siRlkiOiAiRlkyNCIsICJNYWtlciI6ICJPbGEgRWxlY3RyaWMiLCAiVW5pdHMiOiAzMjk5NDcsICJOYXRpb25hbCI6IDk0ODUxOCwgIkNoYW5nZVBQIjogbnVsbH0sIHsiRlkiOiAiRlkyNCIsICJNYWtlciI6ICJUVlMgTW90b3IiLCAiVW5pdHMiOiAxODMxODksICJOYXRpb25hbCI6IDk0ODUxOCwgIkNoYW5nZVBQIjogbnVsbH0sIHsiRlkiOiAiRlkyNCIsICJNYWtlciI6ICJBdGhlciBFbmVyZ3kiLCAiVW5pdHMiOiAxMDkxNjEsICJOYXRpb25hbCI6IDk0ODUxOCwgIkNoYW5nZVBQIjogbnVsbH0sIHsiRlkiOiAiRlkyNCIsICJNYWtlciI6ICJCYWphaiBBdXRvIiwgIlVuaXRzIjogMTA3MTg4LCAiTmF0aW9uYWwiOiA5NDg1MTgsICJDaGFuZ2VQUCI6IG51bGx9LCB7IkZZIjogIkZZMjQiLCAiTWFrZXIiOiAiSGVybyBNb3RvQ29ycCIsICJVbml0cyI6IDE3NzIwLCAiTmF0aW9uYWwiOiA5NDg1MTgsICJDaGFuZ2VQUCI6IG51bGx9LCB7IkZZIjogIkZZMjUiLCAiTWFrZXIiOiAiT2xhIEVsZWN0cmljIiwgIlVuaXRzIjogMzQ0MzAwLCAiTmF0aW9uYWwiOiAxMTUwNzkwLCAiQ2hhbmdlUFAiOiAtNC44NjY5NTA5MDk3NTQyNDF9LCB7IkZZIjogIkZZMjUiLCAiTWFrZXIiOiAiVFZTIE1vdG9yIiwgIlVuaXRzIjogMjM3OTI5LCAiTmF0aW9uYWwiOiAxMTUwNzkwLCAiQ2hhbmdlUFAiOiAxLjM2MjA5NDA1MTQ1ODgxNX0sIHsiRlkiOiAiRlkyNSIsICJNYWtlciI6ICJCYWphaiBBdXRvIiwgIlVuaXRzIjogMjMxMTcyLCAiTmF0aW9uYWwiOiAxMTUwNzkwLCAiQ2hhbmdlUFAiOiA4Ljc4NzUzNzExNTU4MjE5NX0sIHsiRlkiOiAiRlkyNSIsICJNYWtlciI6ICJBdGhlciBFbmVyZ3kiLCAiVW5pdHMiOiAxMzExNzIsICJOYXRpb25hbCI6IDExNTA3OTAsICJDaGFuZ2VQUCI6IC0wLjExMDE1NDMyODIwNTY5ODd9LCB7IkZZIjogIkZZMjUiLCAiTWFrZXIiOiAiSGVybyBNb3RvQ29ycCIsICJVbml0cyI6IDQ4NzM4LCAiTmF0aW9uYWwiOiAxMTUwNzkwLCAiQ2hhbmdlUFAiOiAyLjM2NzAwMDA1ODg0ODkzM30sIHsiRlkiOiAiRlkyNiIsICJNYWtlciI6ICJUVlMgTW90b3IiLCAiVW5pdHMiOiAzNDE1MTMsICJOYXRpb25hbCI6IDE0MDE4MTgsICJDaGFuZ2VQUCI6IDMuNjg2ODc0NDc3MDE2NDM1fSwgeyJGWSI6ICJGWTI2IiwgIk1ha2VyIjogIkJhamFqIEF1dG8iLCAiVW5pdHMiOiAyODkzNDksICJOYXRpb25hbCI6IDE0MDE4MTgsICJDaGFuZ2VQUCI6IDAuNTUyODY4NTQxOTE5OTkxN30sIHsiRlkiOiAiRlkyNiIsICJNYWtlciI6ICJBdGhlciBFbmVyZ3kiLCAiVW5pdHMiOiAyMzkxNzgsICJOYXRpb25hbCI6IDE0MDE4MTgsICJDaGFuZ2VQUCI6IDUuNjYzNTU2MDA1NDY4ODg3fSwgeyJGWSI6ICJGWTI2IiwgIk1ha2VyIjogIk9sYSBFbGVjdHJpYyIsICJVbml0cyI6IDE2NDI5NSwgIk5hdGlvbmFsIjogMTQwMTgxOCwgIkNoYW5nZVBQIjogLTE4LjE5ODQzOTk2NTgzNzExN30sIHsiRlkiOiAiRlkyNiIsICJNYWtlciI6ICJIZXJvIE1vdG9Db3JwIiwgIlVuaXRzIjogMTQ0MzMwLCAiTmF0aW9uYWwiOiAxNDAxODE4LCAiQ2hhbmdlUFAiOiA2LjA2MDczODE1ODYxODAwNX1d\", BinaryEncoding.Base64)),",
+                "    Data = Table.FromRecords(Rows),",
+                "    Typed = Table.TransformColumnTypes(Data, {{\"FY\", type text}, {\"Maker\", type text}, {\"Units\", Int64.Type}, {\"National\", Int64.Type}, {\"ChangePP\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "States",
+        "columns": [
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "Region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Units",
+            "dataType": "int64",
+            "sourceColumn": "Units",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Added",
+            "dataType": "int64",
+            "sourceColumn": "Added",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Adoption",
+            "dataType": "double",
+            "sourceColumn": "Adoption",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Growth",
+            "dataType": "double",
+            "sourceColumn": "Growth",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Priority",
+            "dataType": "int64",
+            "sourceColumn": "Priority",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Demand",
+            "dataType": "int64",
+            "sourceColumn": "Demand",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Effect",
+            "dataType": "double",
+            "sourceColumn": "Effect",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RecentPP",
+            "dataType": "double",
+            "sourceColumn": "RecentPP",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Coverage",
+            "dataType": "string",
+            "sourceColumn": "Coverage",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AllUnits",
+            "dataType": "int64",
+            "sourceColumn": "AllUnits",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "State units",
+            "expression": "SUM(States[Units])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Net additions",
+            "expression": "SUM(States[Added])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "EV share",
+            "expression": "SELECTEDVALUE(States[Adoption])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Unit growth",
+            "expression": "SELECTEDVALUE(States[Growth])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Base rank",
+            "expression": "SELECTEDVALUE(States[Priority])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Demand rank",
+            "expression": "SELECTEDVALUE(States[Demand])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Recent gain",
+            "expression": "SELECTEDVALUE(States[RecentPP])",
+            "formatString": "+0.00\" pp\";-0.00\" pp\";0.00\" pp\""
+          },
+          {
+            "name": "Adoption effect",
+            "expression": "SUM(States[Effect])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Weighted adoption",
+            "expression": "DIVIDE([State units], SUM(States[AllUnits]))",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Markets shown",
+            "expression": "DISTINCTCOUNT(States[Region])",
+            "formatString": "#,##0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "States",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Rows = Json.Document(Binary.FromText(\"W3siUmVnaW9uIjogIk1hZGh5YSBQcmFkZXNoIiwgIlVuaXRzIjogMTE0MzY1LCAiQWRkZWQiOiA0MDcxMSwgIkFkb3B0aW9uIjogMC4wODU2OTI0NzA2OTE1NDkwNiwgIkdyb3d0aCI6IDAuNTUyNzMzMDQ5MTIxNTY4NCwgIlByaW9yaXR5IjogOCwgIkRlbWFuZCI6IDQsICJFZmZlY3QiOiAzNjA0NC4wMTAzNzM5MDY4MzYsICJSZWNlbnRQUCI6IDMuNjYwNjkwODEwMTEwODIsICJDb3ZlcmFnZSI6ICJTY29yZWQiLCAiQWxsVW5pdHMiOiAxMzM0NTk4fSwgeyJSZWdpb24iOiAiVGFtaWwgTmFkdSIsICJVbml0cyI6IDE1ODYyNywgIkFkZGVkIjogMzk4MDEsICJBZG9wdGlvbiI6IDAuMDg4OTUyOTI4NTgyMjgzNDMsICJHcm93dGgiOiAwLjMzNDk1MTk0NjU0MzY4NTc2LCAiUHJpb3JpdHkiOiAzLCAiRGVtYW5kIjogMiwgIkVmZmVjdCI6IDE2NDM4Ljg1ODEyMzY5NTcwNywgIlJlY2VudFBQIjogNC4yMjg3ODMwNDg2NDUwNzIsICJDb3ZlcmFnZSI6ICJTY29yZWQiLCAiQWxsVW5pdHMiOiAxNzgzMjY5fSwgeyJSZWdpb24iOiAiS2FybmF0YWthIiwgIlVuaXRzIjogMTg2NTEzLCAiQWRkZWQiOiAzODAzMSwgIkFkb3B0aW9uIjogMC4xMzA4ODgyNDQ2Njg4Njg4LCAiR3Jvd3RoIjogMC4yNTYxMzIwNTY0MTA4NzgxLCAiUHJpb3JpdHkiOiAxLCAiRGVtYW5kIjogMSwgIkVmZmVjdCI6IDI1NDYwLjgzNDUxMzAyNzEyMywgIlJlY2VudFBQIjogNC41ODg1MzY2MzU0NDc1NjYsICJDb3ZlcmFnZSI6ICJTY29yZWQiLCAiQWxsVW5pdHMiOiAxNDI0OTc5fSwgeyJSZWdpb24iOiAiT2Rpc2hhIiwgIlVuaXRzIjogNzk1MDMsICJBZGRlZCI6IDIzNTA1LCAiQWRvcHRpb24iOiAwLjEwNDk1MTI2ODgwNjM1OTY3LCAiR3Jvd3RoIjogMC40MTk3NDcxMzM4MjYyMDgwNCwgIlByaW9yaXR5IjogNCwgIkRlbWFuZCI6IDMsICJFZmZlY3QiOiAxMzA4MS44OTM5NTU4MzQ4OTYsICJSZWNlbnRQUCI6IDkuMDg3NTYzNTgzMzA0MjksICJDb3ZlcmFnZSI6ICJTY29yZWQiLCAiQWxsVW5pdHMiOiA3NTc1MjN9LCB7IlJlZ2lvbiI6ICJVdHRhciBQcmFkZXNoIiwgIlVuaXRzIjogMTIzODQwLCAiQWRkZWQiOiAyMDk3NiwgIkFkb3B0aW9uIjogMC4wMzg5OTk2MDIyNTY5NjM0MiwgIkdyb3d0aCI6IDAuMjAzOTE5NzM4Njg0MDg3NzIsICJQcmlvcml0eSI6IDExLCAiRGVtYW5kIjogMTEsICJFZmZlY3QiOiA1OTc5Ljg0NzU2MDgwNjE5NiwgIlJlY2VudFBQIjogMi4wMzU5MjYwMjExOTg0NDQyLCAiQ292ZXJhZ2UiOiAiU2NvcmVkIiwgIkFsbFVuaXRzIjogMzE3NTQxN30sIHsiUmVnaW9uIjogIktlcmFsYSIsICJVbml0cyI6IDg2NzA3LCAiQWRkZWQiOiAyMDc1NiwgIkFkb3B0aW9uIjogMC4xNDA3Njg2Mjg4MjYxNzg1OCwgIkdyb3d0aCI6IDAuMzE0NzE4NTAzMTMxMTEyNSwgIlByaW9yaXR5IjogMiwgIkRlbWFuZCI6IDUsICJFZmZlY3QiOiA3MzY4LjI2MjcwNDE2ODAyNiwgIlJlY2VudFBQIjogMi41Mzk0Nzg0MTYzODgyNjcsICJDb3ZlcmFnZSI6ICJTY29yZWQiLCAiQWxsVW5pdHMiOiA2MTU5NTR9LCB7IlJlZ2lvbiI6ICJEZWxoaSIsICJVbml0cyI6IDQxMjQzLCAiQWRkZWQiOiAxNDAwMSwgIkFkb3B0aW9uIjogMC4wNzI1NTgxNTc1MzY4NjE0LCAiR3Jvd3RoIjogMC41MTM5NDkwNDkyNjIxNjg4LCAiUHJpb3JpdHkiOiA3LCAiRGVtYW5kIjogOSwgIkVmZmVjdCI6IDcyNDAuOTQyNjA5MzI1NzY1LCAiUmVjZW50UFAiOiA0LjQxODA1MDU3NDI2OTYyNiwgIkNvdmVyYWdlIjogIlNjb3JlZCIsICJBbGxVbml0cyI6IDU2ODQxM30sIHsiUmVnaW9uIjogIk1haGFyYXNodHJhIiwgIlVuaXRzIjogMjI1NTAxLCAiQWRkZWQiOiAxMzQ2NSwgIkFkb3B0aW9uIjogMC4wOTE4NjUzNjc5MjgzMzMxMSwgIkdyb3d0aCI6IDAuMDYzNTAzMzY3MzUyNzEzNjgsICJQcmlvcml0eSI6IDYsICJEZW1hbmQiOiA2LCAiRWZmZWN0IjogLTI0NDA5Ljg4MzE5NjczODA0LCAiUmVjZW50UFAiOiA0LjEwNTExNTg1MTYzMTA4NywgIkNvdmVyYWdlIjogIlNjb3JlZCIsICJBbGxVbml0cyI6IDI0NTQ2OTB9LCB7IlJlZ2lvbiI6ICJBbmRocmEgUHJhZGVzaCIsICJVbml0cyI6IDU3NDE0LCAiQWRkZWQiOiAxMDM0MCwgIkFkb3B0aW9uIjogMC4wNzQ4NzY3NTczNDg5MTM2NCwgIkdyb3d0aCI6IDAuMjE5NjU0MTYxNTMyOTA1NjUsICJQcmlvcml0eSI6IDksICJEZW1hbmQiOiA4LCAiRWZmZWN0IjogNTM1MC43NDYzMTAwMzM2MjIsICJSZWNlbnRQUCI6IDQuOTQzMDQzNjIxMTc2MjY0NSwgIkNvdmVyYWdlIjogIlNjb3JlZCIsICJBbGxVbml0cyI6IDc2Njc4MH0sIHsiUmVnaW9uIjogIlJhamFzdGhhbiIsICJVbml0cyI6IDg0NTY5LCAiQWRkZWQiOiA4MzM2LCAiQWRvcHRpb24iOiAwLjA2ODIwNzEzMjExMzA1ODg3LCAiR3Jvd3RoIjogMC4xMDkzNDg5Njk2MDYzMzg0NywgIlByaW9yaXR5IjogMTAsICJEZW1hbmQiOiAxMCwgIkVmZmVjdCI6IDI0OTMuNjgxMTY0MTI2OTI3LCAiUmVjZW50UFAiOiAzLjU1MjE0NzA5MzkxNDMyMTQsICJDb3ZlcmFnZSI6ICJTY29yZWQiLCAiQWxsVW5pdHMiOiAxMjM5ODg1fSwgeyJSZWdpb24iOiAiR3VqYXJhdCIsICJVbml0cyI6IDY1ODUzLCAiQWRkZWQiOiA3NDEyLCAiQWRvcHRpb24iOiAwLjA0Mjc1MjYzODA3NzkxMzM4LCAiR3Jvd3RoIjogMC4xMjY4Mjg3Njc0NzQ4ODkyMiwgIlByaW9yaXR5IjogMTIsICJEZW1hbmQiOiAxMiwgIkVmZmVjdCI6IC00NjkxLjczOTY1MzE3ODEwMywgIlJlY2VudFBQIjogMi4xNzgwODExNTU1NzU3NjEsICJDb3ZlcmFnZSI6ICJTY29yZWQiLCAiQWxsVW5pdHMiOiAxNTQwMzI2fSwgeyJSZWdpb24iOiAiQmloYXIiLCAiVW5pdHMiOiAzMDM4NCwgIkFkZGVkIjogNzMyMSwgIkFkb3B0aW9uIjogMC4wMjM2ODg3MTYwNTAzODM3NCwgIkdyb3d0aCI6IDAuMzE3NDM0ODUyMzYwOTI0NDUsICJQcmlvcml0eSI6IDE2LCAiRGVtYW5kIjogMTQsICJFZmZlY3QiOiAzNzQ0LjExNTM1NDY1NDQxNCwgIlJlY2VudFBQIjogMS42MTE1NTQwNTM3Mjg3OTUxLCAiQ292ZXJhZ2UiOiAiU2NvcmVkIiwgIkFsbFVuaXRzIjogMTI4MjYzNn0sIHsiUmVnaW9uIjogIlB1bmphYiIsICJVbml0cyI6IDI4MDI1LCAiQWRkZWQiOiA0Njc1LCAiQWRvcHRpb24iOiAwLjA0OTc1Njg1Mjc3NDc1NDU5LCAiR3Jvd3RoIjogMC4yMDAyMTQxMzI3NjIzMTI2NSwgIlByaW9yaXR5IjogbnVsbCwgIkRlbWFuZCI6IG51bGwsICJFZmZlY3QiOiA1NjcuMDIwODQ0NTk4NzU2NCwgIlJlY2VudFBQIjogMS40MDA4ODMwMTExNTQxNzEyLCAiQ292ZXJhZ2UiOiAiVW5zY29yZWQiLCAiQWxsVW5pdHMiOiA1NjMyMzl9LCB7IlJlZ2lvbiI6ICJUZWxhbmdhbmEiLCAiVW5pdHMiOiA2MzcyNSwgIkFkZGVkIjogMzYyNiwgIkFkb3B0aW9uIjogMC4wODc5MjU2NTgxNDg5MDQ0NiwgIkdyb3d0aCI6IDAuMDYwMzMzNzgyNTkyMDU2NDQsICJQcmlvcml0eSI6IDQsICJEZW1hbmQiOiA3LCAiRWZmZWN0IjogMTcwOC4yMzQ0NjQ5NjYwODUyLCAiUmVjZW50UFAiOiA1LjEyOTY1MzQwMDAyMDgxNiwgIkNvdmVyYWdlIjogIlNjb3JlZCIsICJBbGxVbml0cyI6IDcyNDc2MH0sIHsiUmVnaW9uIjogIldlc3QgQmVuZ2FsIiwgIlVuaXRzIjogMjc3NjcsICJBZGRlZCI6IDM2MTMsICJBZG9wdGlvbiI6IDAuMDI2MjA5MDc5ODc0MTIyNDE3LCAiR3Jvd3RoIjogMC4xNDk1ODE4NDk3OTcxMzUwNCwgIlByaW9yaXR5IjogMTQsICJEZW1hbmQiOiAxNSwgIkVmZmVjdCI6IDIxMjkuNzU3NzU5MzcwMzUzNiwgIlJlY2VudFBQIjogMS41NjQ3NTExNzAxODAyOTIzLCAiQ292ZXJhZ2UiOiAiU2NvcmVkIiwgIkFsbFVuaXRzIjogMTA1OTQ0Mn0sIHsiUmVnaW9uIjogIlV0dGFyYWtoYW5kIiwgIlVuaXRzIjogOTQ2NCwgIkFkZGVkIjogMTM1MiwgIkFkb3B0aW9uIjogMC4wNDM5MzQwMDYxNDYzMDQzMywgIkdyb3d0aCI6IDAuMTY2NjY2NjY2NjY2NjY2NjksICJQcmlvcml0eSI6IG51bGwsICJEZW1hbmQiOiBudWxsLCAiRWZmZWN0IjogNTQ4LjQ1MjYzNDk2MjQyMzMsICJSZWNlbnRQUCI6IDEuNDA4MDYzMDExNzc0NDA5MywgIkNvdmVyYWdlIjogIlVuc2NvcmVkIiwgIkFsbFVuaXRzIjogMjE1NDE0fSwgeyJSZWdpb24iOiAiSmhhcmtoYW5kIiwgIlVuaXRzIjogMTIyMjAsICJBZGRlZCI6IDEyMTksICJBZG9wdGlvbiI6IDAuMDIxOTA5NjU0MDUzMzc1NjUsICJHcm93dGgiOiAwLjExMDgwODEwODM1Mzc4NjAyLCAiUHJpb3JpdHkiOiAxNywgIkRlbWFuZCI6IDE3LCAiRWZmZWN0IjogLTkxOS41ODUzMzQ3MjM4NjcyLCAiUmVjZW50UFAiOiAxLjQwMTQyNTQ3NjE2NTIyMzgsICJDb3ZlcmFnZSI6ICJTY29yZWQiLCAiQWxsVW5pdHMiOiA1NTc3NDV9LCB7IlJlZ2lvbiI6ICJQdWR1Y2hlcnJ5IiwgIlVuaXRzIjogNDcyNywgIkFkZGVkIjogODQ3LCAiQWRvcHRpb24iOiAwLjA3Nzk0NTQyMDA2NzYwNjU2LCAiR3Jvd3RoIjogMC4yMTgyOTg5NjkwNzIxNjQ5NSwgIlByaW9yaXR5IjogbnVsbCwgIkRlbWFuZCI6IG51bGwsICJFZmZlY3QiOiAxMjEuOTgyMDkyODgyMTY1MjYsICJSZWNlbnRQUCI6IDMuMTc5Mzg1OTA0MzI1NjQ0NSwgIkNvdmVyYWdlIjogIlVuc2NvcmVkIiwgIkFsbFVuaXRzIjogNjA2NDV9LCB7IlJlZ2lvbiI6ICJBc3NhbSIsICJVbml0cyI6IDM5NTAsICJBZGRlZCI6IDU3OSwgIkFkb3B0aW9uIjogMC4wMDk4OTA2NzY3MjI2MDUzMjksICJHcm93dGgiOiAwLjE3MTc1OTEyMTkyMjI3ODI3LCAiUHJpb3JpdHkiOiBudWxsLCAiRGVtYW5kIjogbnVsbCwgIkVmZmVjdCI6IDgzNC4yNDk1ODYzMDYzMzQ3LCAiUmVjZW50UFAiOiAwLjYyNDQ3NDM1MjQxNjY0MjEsICJDb3ZlcmFnZSI6ICJVbnNjb3JlZCIsICJBbGxVbml0cyI6IDM5OTM2Nn0sIHsiUmVnaW9uIjogIkNoaGF0dGlzZ2FyaCIsICJVbml0cyI6IDMzMTEzLCAiQWRkZWQiOiA1MTMsICJBZG9wdGlvbiI6IDAuMDU4MjU1NzkyMDY0NDg5LCAiR3Jvd3RoIjogMC4wMTU3MzYxOTYzMTkwMTg0MDYsICJQcmlvcml0eSI6IDEzLCAiRGVtYW5kIjogMTMsICJFZmZlY3QiOiAtNTA5LjU2NTMyMTUyNzA3MjEsICJSZWNlbnRQUCI6IDMuMjU3OTQ2ODA3NTMxMTE5LCAiQ292ZXJhZ2UiOiAiU2NvcmVkIiwgIkFsbFVuaXRzIjogNTY4NDA3fSwgeyJSZWdpb24iOiAiTWFuaXB1ciIsICJVbml0cyI6IDUyOCwgIkFkZGVkIjogNDYzLCAiQWRvcHRpb24iOiAwLjAxNzcyMTY4ODkzMDY1NzE4LCAiR3Jvd3RoIjogNy4xMjMwNzY5MjMwNzY5MjMsICJQcmlvcml0eSI6IG51bGwsICJEZW1hbmQiOiBudWxsLCAiRWZmZWN0IjogNDQyLjM0NzE5MTUwODE4MjIsICJSZWNlbnRQUCI6IDEuMTc1NjI1NjQzOTY5NTc4NSwgIkNvdmVyYWdlIjogIlVuc2NvcmVkIiwgIkFsbFVuaXRzIjogMjk3OTR9LCB7IlJlZ2lvbiI6ICJNaXpvcmFtIiwgIlVuaXRzIjogODg1LCAiQWRkZWQiOiAyMzAsICJBZG9wdGlvbiI6IDAuMDM2MDc4MjcxNTA0MjgwNDc0LCAiR3Jvd3RoIjogMC4zNTExNDUwMzgxNjc5Mzg5LCAiUHJpb3JpdHkiOiBudWxsLCAiRGVtYW5kIjogbnVsbCwgIkVmZmVjdCI6IDE2MC43MzI1MDk5MTcwNTczNCwgIlJlY2VudFBQIjogMi43NDQ5MDcyNzIxNjYxMzYzLCAiQ292ZXJhZ2UiOiAiVW5zY29yZWQiLCAiQWxsVW5pdHMiOiAyNDUzMH0sIHsiUmVnaW9uIjogIkphbW11ICYgS2FzaG1pciIsICJVbml0cyI6IDI4NzksICJBZGRlZCI6IDE1MywgIkFkb3B0aW9uIjogMC4wMjcyODIzNzU5MDczNTkzMiwgIkdyb3d0aCI6IDAuMDU2MTI2MTkyMjIzMDM3NDIsICJQcmlvcml0eSI6IG51bGwsICJEZW1hbmQiOiBudWxsLCAiRWZmZWN0IjogLTIxMS4zMzU0NTY4NDA1MjIxLCAiUmVjZW50UFAiOiAxLjIxMDUzNzY5MTg0OTE2NiwgIkNvdmVyYWdlIjogIlVuc2NvcmVkIiwgIkFsbFVuaXRzIjogMTA1NTI2fSwgeyJSZWdpb24iOiAiVHJpcHVyYSIsICJVbml0cyI6IDUyNCwgIkFkZGVkIjogNjksICJBZG9wdGlvbiI6IDAuMDE1MDYzNTMxMzA1Njk3Njk0LCAiR3Jvd3RoIjogMC4xNTE2NDgzNTE2NDgzNTE2NCwgIlByaW9yaXR5IjogbnVsbCwgIkRlbWFuZCI6IG51bGwsICJFZmZlY3QiOiAxMjQuNzk2MjU3MDYyMTQ2ODksICJSZWNlbnRQUCI6IDAuMjc2NDcyMDEyODMxMTQ2LCAiQ292ZXJhZ2UiOiAiVW5zY29yZWQiLCAiQWxsVW5pdHMiOiAzNDc4Nn0sIHsiUmVnaW9uIjogIkFydW5hY2hhbCBQcmFkZXNoIiwgIlVuaXRzIjogNjQsICJBZGRlZCI6IDQxLCAiQWRvcHRpb24iOiAwLjAwMzY0NTg5MjY3NDAzNDQwOCwgIkdyb3d0aCI6IDEuNzgyNjA4Njk1NjUyMTc0LCAiUHJpb3JpdHkiOiBudWxsLCAiRGVtYW5kIjogbnVsbCwgIkVmZmVjdCI6IDQxLjgwNTM5ODI3Mzg3MTY5NSwgIlJlY2VudFBQIjogLTAuMDg4Mjc0MTE2NTk0MTYzMDEsICJDb3ZlcmFnZSI6ICJVbnNjb3JlZCIsICJBbGxVbml0cyI6IDE3NTU0fSwgeyJSZWdpb24iOiAiQW5kYW1hbiAmIE5pY29iYXIiLCAiVW5pdHMiOiA4NywgIkFkZGVkIjogMzUsICJBZG9wdGlvbiI6IDAuMDEyMDkzNDExMTc1OTc5OTgyLCAiR3Jvd3RoIjogMC42NzMwNzY5MjMwNzY5MjMsICJQcmlvcml0eSI6IG51bGwsICJEZW1hbmQiOiBudWxsLCAiRWZmZWN0IjogMjEuMTYyNjE4Nzk2MTk4NTIyLCAiUmVjZW50UFAiOiAwLjI5NTI4MTk1MDA0MjQyMjIsICJDb3ZlcmFnZSI6ICJVbnNjb3JlZCIsICJBbGxVbml0cyI6IDcxOTR9LCB7IlJlZ2lvbiI6ICJMYWtzaGFkd2VlcCIsICJVbml0cyI6IDQ1LCAiQWRkZWQiOiAyOSwgIkFkb3B0aW9uIjogMC4wNDY1MzU2NzczNTI2MzcwMiwgIkdyb3d0aCI6IDEuODEyNSwgIlByaW9yaXR5IjogbnVsbCwgIkRlbWFuZCI6IG51bGwsICJFZmZlY3QiOiAxOC40NjE0MDY1MTgwMTAyOTMsICJSZWNlbnRQUCI6IDYuOTI2Nzk1MDMwMjEzMzA4LCAiQ292ZXJhZ2UiOiAiVW5zY29yZWQiLCAiQWxsVW5pdHMiOiA5Njd9LCB7IlJlZ2lvbiI6ICJOYWdhbGFuZCIsICJVbml0cyI6IDE4LCAiQWRkZWQiOiA5LCAiQWRvcHRpb24iOiAwLjAwMjcyOTM0MDQwOTQwMTA2MTUsICJHcm93dGgiOiAxLjAsICJQcmlvcml0eSI6IG51bGwsICJEZW1hbmQiOiBudWxsLCAiRWZmZWN0IjogOC4xMDkxNDg0NzUyNTQxMjMsICJSZWNlbnRQUCI6IC0wLjIxMzI0ODYzODgzODQ3NTUsICJDb3ZlcmFnZSI6ICJVbnNjb3JlZCIsICJBbGxVbml0cyI6IDY1OTV9LCB7IlJlZ2lvbiI6ICJTaWtraW0iLCAiVW5pdHMiOiA5LCAiQWRkZWQiOiA4LCAiQWRvcHRpb24iOiAwLjAwMTM5NDcwMDEzOTQ3MDAxNCwgIkdyb3d0aCI6IDguMCwgIlByaW9yaXR5IjogbnVsbCwgIkRlbWFuZCI6IG51bGwsICJFZmZlY3QiOiA3Ljg5MjU2OTA3NDk5NTcxLCAiUmVjZW50UFAiOiAwLjAxMTc1NzA3MjY4NDYwMTg1NSwgIkNvdmVyYWdlIjogIlVuc2NvcmVkIiwgIkFsbFVuaXRzIjogNjQ1M30sIHsiUmVnaW9uIjogIkxhZGFraCIsICJVbml0cyI6IDAsICJBZGRlZCI6IC00LCAiQWRvcHRpb24iOiAwLjAsICJHcm93dGgiOiAtMS4wLCAiUHJpb3JpdHkiOiBudWxsLCAiRGVtYW5kIjogbnVsbCwgIkVmZmVjdCI6IC0yLjI4NDQ3MzM5ODQ3OTkxMzMsICJSZWNlbnRQUCI6IDAuMTMwNzE4OTU0MjQ4MzY2MDIsICJDb3ZlcmFnZSI6ICJVbnNjb3JlZCIsICJBbGxVbml0cyI6IDUyNn0sIHsiUmVnaW9uIjogIk1lZ2hhbGF5YSIsICJVbml0cyI6IDIwNSwgIkFkZGVkIjogLTE1LCAiQWRvcHRpb24iOiAwLjAwODE0NTkxMTE0OTk2NDIzOCwgIkdyb3d0aCI6IC0wLjA2ODE4MTgxODE4MTgxODE4LCAiUHJpb3JpdHkiOiBudWxsLCAiRGVtYW5kIjogbnVsbCwgIkVmZmVjdCI6IC00Mi4wODg4NTYxNjEwMjExMSwgIlJlY2VudFBQIjogLTAuNjE3NTk4ODY1MTgyMzQ2NCwgIkNvdmVyYWdlIjogIlVuc2NvcmVkIiwgIkFsbFVuaXRzIjogMjUxNjZ9LCB7IlJlZ2lvbiI6ICJEYWRyYSAmIE5hZ2FyIEhhdmVsaSBhbmQgRGFtYW4gJiBEaXUiLCAiVW5pdHMiOiAxODMsICJBZGRlZCI6IC00MywgIkFkb3B0aW9uIjogMC4wMTI0MzM3NTQ1ODYyMjA5NTQsICJHcm93dGgiOiAtMC4xOTAyNjU0ODY3MjU2NjM3LCAiUHJpb3JpdHkiOiBudWxsLCAiRGVtYW5kIjogbnVsbCwgIkVmZmVjdCI6IC04My4yMjkyMzAwMzA0MTQ2LCAiUmVjZW50UFAiOiAwLjY0MzU2NDIxMjE0OTg1MTksICJDb3ZlcmFnZSI6ICJVbnNjb3JlZCIsICJBbGxVbml0cyI6IDE0NzE4fSwgeyJSZWdpb24iOiAiQ2hhbmRpZ2FyaCIsICJVbml0cyI6IDE1NDgsICJBZGRlZCI6IC0xMjEsICJBZG9wdGlvbiI6IDAuMDU3NzI4ODgzMDg3ODIzOTgsICJHcm93dGgiOiAtMC4wNzI0OTg1MDIwOTcwNjQxMSwgIlByaW9yaXR5IjogbnVsbCwgIkRlbWFuZCI6IG51bGwsICJFZmZlY3QiOiAtNDU2LjIyMDEwNzQ3ODcyODE1LCAiUmVjZW50UFAiOiAtMC43NTExOTA5OTYyOTk0ODY3LCAiQ292ZXJhZ2UiOiAiVW5zY29yZWQiLCAiQWxsVW5pdHMiOiAyNjgxNX0sIHsiUmVnaW9uIjogIkhpbWFjaGFsIFByYWRlc2giLCAiVW5pdHMiOiAxMDMzLCAiQWRkZWQiOiAtMzE3LCAiQWRvcHRpb24iOiAwLjAxMTYzNjQyMDk4Mzg1NzcwNSwgIkdyb3d0aCI6IC0wLjIzNDgxNDgxNDgxNDgxNDgsICJQcmlvcml0eSI6IG51bGwsICJEZW1hbmQiOiBudWxsLCAiRWZmZWN0IjogLTQ3Ny4wMTEyMTM4Njk5MTkxLCAiUmVjZW50UFAiOiAwLjQ1NDg5MzcyMjEwNzgxMzc2LCAiQ292ZXJhZ2UiOiAiVW5zY29yZWQiLCAiQWxsVW5pdHMiOiA4ODc3M30sIHsiUmVnaW9uIjogIkdvYSIsICJVbml0cyI6IDc5NzAsICJBZGRlZCI6IC03MDksICJBZG9wdGlvbiI6IDAuMTMyNDk3NjcyNTYyODQwOCwgIkdyb3d0aCI6IC0wLjA4MTY5MTQzOTEwNTg4Nzc4LCAiUHJpb3JpdHkiOiBudWxsLCAiRGVtYW5kIjogbnVsbCwgIkVmZmVjdCI6IC0xNDMyLjIzNjk3NDMzNTg4NDcsICJSZWNlbnRQUCI6IDQuNTAxNzAyOTA1NTg3MzEyLCAiQ292ZXJhZ2UiOiAiVW5zY29yZWQiLCAiQWxsVW5pdHMiOiA2MDE1Mn0sIHsiUmVnaW9uIjogIkhhcnlhbmEiLCAiVW5pdHMiOiAxNDMyNiwgIkFkZGVkIjogLTM5NjUsICJBZG9wdGlvbiI6IDAuMDIzMDk0ODY2OTI5NjUzMDMsICJHcm93dGgiOiAtMC4yMTY3NzMyNzY0NzQ3NjkwMiwgIlByaW9yaXR5IjogMTQsICJEZW1hbmQiOiAxNiwgIkVmZmVjdCI6IC02MDI3Ljg4MTY2MTIzMTEyNCwgIlJlY2VudFBQIjogMC40MTAwOTEyODI1MzgwODMxNCwgIkNvdmVyYWdlIjogIlNjb3JlZCIsICJBbGxVbml0cyI6IDYyMDMxMX1d\", BinaryEncoding.Base64)),",
+                "    Data = Table.FromRecords(Rows),",
+                "    Typed = Table.TransformColumnTypes(Data, {{\"Region\", type text}, {\"Units\", Int64.Type}, {\"Added\", Int64.Type}, {\"Adoption\", type number}, {\"Growth\", type number}, {\"Priority\", Int64.Type}, {\"Demand\", Int64.Type}, {\"Effect\", type number}, {\"RecentPP\", type number}, {\"Coverage\", type text}, {\"AllUnits\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Riders",
+        "columns": [
+          {
+            "name": "Years",
+            "dataType": "int64",
+            "sourceColumn": "Years",
+            "summarizeBy": "none",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Km",
+            "dataType": "int64",
+            "sourceColumn": "Km",
+            "summarizeBy": "none",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Cash",
+            "dataType": "double",
+            "sourceColumn": "Cash",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Half",
+            "dataType": "double",
+            "sourceColumn": "Half",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "FullSupport",
+            "dataType": "double",
+            "sourceColumn": "FullSupport",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Parity",
+            "dataType": "double",
+            "sourceColumn": "Parity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Profile",
+            "dataType": "string",
+            "sourceColumn": "Profile",
+            "summarizeBy": "none",
+            "sortByColumn": "OrderKey"
+          },
+          {
+            "name": "OrderKey",
+            "dataType": "int64",
+            "sourceColumn": "OrderKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "measures": [
+          {
+            "name": "No grant",
+            "expression": "SELECTEDVALUE(Riders[Cash])",
+            "formatString": "\"₹\"#,##0;(\"₹\"#,##0);\"₹\"0"
+          },
+          {
+            "name": "Half grant",
+            "expression": "SELECTEDVALUE(Riders[Half])",
+            "formatString": "\"₹\"#,##0;(\"₹\"#,##0);\"₹\"0"
+          },
+          {
+            "name": "Full grant",
+            "expression": "SELECTEDVALUE(Riders[FullSupport])",
+            "formatString": "\"₹\"#,##0;(\"₹\"#,##0);\"₹\"0"
+          },
+          {
+            "name": "Parity km",
+            "expression": "SELECTEDVALUE(Riders[Parity])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Scenario label",
+            "expression": "FORMAT([Scenario years],\"0\") & \" yr / \" & FORMAT([Scenario km],\"#,##0\") & \" km\""
+          },
+          {
+            "name": "Selected saving",
+            "expression": "VAR y = [Scenario years] VAR d = [Scenario km] RETURN CALCULATE([No grant], Riders[Years] = y, Riders[Km] = d)",
+            "formatString": "\"₹\"#,##0;(\"₹\"#,##0);\"₹\"0"
+          },
+          {
+            "name": "Selected parity",
+            "expression": "VAR y = [Scenario years] VAR d = [Scenario km] RETURN CALCULATE([Parity km], Riders[Years] = y, Riders[Km] = d)",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "With support",
+            "expression": "VAR y = [Scenario years] VAR d = [Scenario km] RETURN CALCULATE([Full grant], Riders[Years] = y, Riders[Km] = d)",
+            "formatString": "\"₹\"#,##0;(\"₹\"#,##0);\"₹\"0"
+          },
+          {
+            "name": "Reference saving",
+            "expression": "CALCULATE([No grant], REMOVEFILTERS(Riders), Riders[Years] = 5, Riders[Km] = 8000)",
+            "formatString": "\"₹\"#,##0;(\"₹\"#,##0);\"₹\"0"
+          },
+          {
+            "name": "Payback months",
+            "expression": "DIVIDE(23480 * 12 * [Scenario years], [Selected saving] + 23480)",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Activa cost",
+            "expression": "VAR elapsedYears = SELECTEDVALUE(Horizon[Elapsed]) RETURN IF(NOT ISBLANK(elapsedYears) && elapsedYears <= [Scenario years], 99101 + elapsedYears * (2789.4 + [Scenario km] * DIVIDE(111.68,54.4)))",
+            "formatString": "\"₹\"#,##0;(\"₹\"#,##0);\"₹\"0"
+          },
+          {
+            "name": "Chetak cost",
+            "expression": "VAR elapsedYears = SELECTEDVALUE(Horizon[Elapsed]) RETURN IF(NOT ISBLANK(elapsedYears) && elapsedYears <= [Scenario years], 122581 + elapsedYears * (2789.4 + [Scenario km] * DIVIDE(0.03 * 7.77,0.88)))",
+            "formatString": "\"₹\"#,##0;(\"₹\"#,##0);\"₹\"0"
+          },
+          {
+            "name": "Scenario years",
+            "expression": "IF(ISFILTERED(Riders[Years]), MAX(Riders[Years]), 5)",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Scenario km",
+            "expression": "IF(ISFILTERED(Riders[Km]), MAX(Riders[Km]), 8000)",
+            "formatString": "#,##0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Riders",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Rows = Json.Document(Binary.FromText(\"W3siWWVhcnMiOiAzLCAiS20iOiAzMDAwLCAiQ2FzaCI6IC03Mzg3LjUwNjY4NDQ5MTk3OCwgIkhhbGYiOiAtNDg4Ny41MDY2ODQ0OTE5NzgsICJGdWxsU3VwcG9ydCI6IC0yMzg3LjUwNjY4NDQ5MTk3ODQsICJQYXJpdHkiOiA0Mzc3LjE5NjE2MzM4ODY5OSwgIlByb2ZpbGUiOiAiM3kgLyAzLDAwMCBrbSIsICJPcmRlcktleSI6IDMwMzAwMH0sIHsiWWVhcnMiOiAzLCAiS20iOiA4MDAwLCAiQ2FzaCI6IDE5NDMzLjMxNTUwODAyMTQyLCAiSGFsZiI6IDIxOTMzLjMxNTUwODAyMTQyLCAiRnVsbFN1cHBvcnQiOiAyNDQzMy4zMTU1MDgwMjE0MiwgIlBhcml0eSI6IDQzNzcuMTk2MTYzMzg4Njk5LCAiUHJvZmlsZSI6ICIzeSAvIDgsMDAwIGttIiwgIk9yZGVyS2V5IjogMzA4MDAwfSwgeyJZZWFycyI6IDMsICJLbSI6IDE4MDAwLCAiQ2FzaCI6IDczMDc0Ljk1OTg5MzA0ODEsICJIYWxmIjogNzU1NzQuOTU5ODkzMDQ4MSwgIkZ1bGxTdXBwb3J0IjogNzgwNzQuOTU5ODkzMDQ4MSwgIlBhcml0eSI6IDQzNzcuMTk2MTYzMzg4Njk5LCAiUHJvZmlsZSI6ICIzeSAvIDE4LDAwMCBrbSIsICJPcmRlcktleSI6IDMxODAwMH0sIHsiWWVhcnMiOiA1LCAiS20iOiAzMDAwLCAiQ2FzaCI6IDMzNDAuODIyMTkyNTEzMzU1LCAiSGFsZiI6IDU4NDAuODIyMTkyNTEzMzU1LCAiRnVsbFN1cHBvcnQiOiA4MzQwLjgyMjE5MjUxMzM1NSwgIlBhcml0eSI6IDI2MjYuMzE3Njk4MDMzMjE5LCAiUHJvZmlsZSI6ICI1eSAvIDMsMDAwIGttIiwgIk9yZGVyS2V5IjogNTAzMDAwfSwgeyJZZWFycyI6IDUsICJLbSI6IDgwMDAsICJDYXNoIjogNDgwNDIuMTkyNTEzMzY4OTk1LCAiSGFsZiI6IDUwNTQyLjE5MjUxMzM2OTAyNCwgIkZ1bGxTdXBwb3J0IjogNTMwNDIuMTkyNTEzMzY5MDI0LCAiUGFyaXR5IjogMjYyNi4zMTc2OTgwMzMyMTksICJQcm9maWxlIjogIjV5IC8gOCwwMDAga20iLCAiT3JkZXJLZXkiOiA1MDgwMDB9LCB7IlllYXJzIjogNSwgIkttIjogMTgwMDAsICJDYXNoIjogMTM3NDQ0LjkzMzE1NTA4MDIyLCAiSGFsZiI6IDEzOTk0NC45MzMxNTUwODAyMiwgIkZ1bGxTdXBwb3J0IjogMTQyNDQ0LjkzMzE1NTA4MDIyLCAiUGFyaXR5IjogMjYyNi4zMTc2OTgwMzMyMTksICJQcm9maWxlIjogIjV5IC8gMTgsMDAwIGttIiwgIk9yZGVyS2V5IjogNTE4MDAwfSwgeyJZZWFycyI6IDgsICJLbSI6IDMwMDAsICJDYXNoIjogMTk0MzMuMzE1NTA4MDIxNDIsICJIYWxmIjogMjE5MzMuMzE1NTA4MDIxNDIsICJGdWxsU3VwcG9ydCI6IDI0NDMzLjMxNTUwODAyMTQyLCAiUGFyaXR5IjogMTY0MS40NDg1NjEyNzA3NjIsICJQcm9maWxlIjogIjh5IC8gMywwMDAga20iLCAiT3JkZXJLZXkiOiA4MDMwMDB9LCB7IlllYXJzIjogOCwgIkttIjogODAwMCwgIkNhc2giOiA5MDk1NS41MDgwMjEzOTAzOSwgIkhhbGYiOiA5MzQ1NS41MDgwMjEzOTAzOSwgIkZ1bGxTdXBwb3J0IjogOTU5NTUuNTA4MDIxMzkwMzksICJQYXJpdHkiOiAxNjQxLjQ0ODU2MTI3MDc2MiwgIlByb2ZpbGUiOiAiOHkgLyA4LDAwMCBrbSIsICJPcmRlcktleSI6IDgwODAwMH0sIHsiWWVhcnMiOiA4LCAiS20iOiAxODAwMCwgIkNhc2giOiAyMzM5OTkuODkzMDQ4MTI4NCwgIkhhbGYiOiAyMzY0OTkuODkzMDQ4MTI4NCwgIkZ1bGxTdXBwb3J0IjogMjM4OTk5Ljg5MzA0ODEyODQsICJQYXJpdHkiOiAxNjQxLjQ0ODU2MTI3MDc2MiwgIlByb2ZpbGUiOiAiOHkgLyAxOCwwMDAga20iLCAiT3JkZXJLZXkiOiA4MTgwMDB9XQ==\", BinaryEncoding.Base64)),",
+                "    Data = Table.FromRecords(Rows),",
+                "    Typed = Table.TransformColumnTypes(Data, {{\"Years\", Int64.Type}, {\"Km\", Int64.Type}, {\"Cash\", type number}, {\"Half\", type number}, {\"FullSupport\", type number}, {\"Parity\", type number}, {\"Profile\", type text}, {\"OrderKey\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Quotes",
+        "columns": [
+          {
+            "name": "Maker",
+            "dataType": "string",
+            "sourceColumn": "Maker",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Model",
+            "dataType": "string",
+            "sourceColumn": "Model",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Showroom",
+            "dataType": "int64",
+            "sourceColumn": "Showroom",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ClaimedKm",
+            "dataType": "int64",
+            "sourceColumn": "ClaimedKm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WarrantyKm",
+            "dataType": "int64",
+            "sourceColumn": "WarrantyKm",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Listed",
+            "dataType": "int64",
+            "sourceColumn": "Listed",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "On road",
+            "expression": "SELECTEDVALUE(Quotes[Listed])",
+            "formatString": "\"₹\"#,##0;(\"₹\"#,##0);\"₹\"0"
+          },
+          {
+            "name": "Ex showroom",
+            "expression": "SELECTEDVALUE(Quotes[Showroom])",
+            "formatString": "\"₹\"#,##0;(\"₹\"#,##0);\"₹\"0"
+          },
+          {
+            "name": "Claimed range",
+            "expression": "SELECTEDVALUE(Quotes[ClaimedKm])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Battery km",
+            "expression": "SELECTEDVALUE(Quotes[WarrantyKm])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Lowest listing",
+            "expression": "MIN(Quotes[Listed])",
+            "formatString": "\"₹\"#,##0;(\"₹\"#,##0);\"₹\"0"
+          },
+          {
+            "name": "Highest listing",
+            "expression": "MAX(Quotes[Listed])",
+            "formatString": "\"₹\"#,##0;(\"₹\"#,##0);\"₹\"0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Quotes",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Rows = Json.Document(Binary.FromText(\"W3siTWFrZXIiOiAiT2xhIEVsZWN0cmljIiwgIk1vZGVsIjogIlMxIFggMiIsICJTaG93cm9vbSI6IDg5OTk5LCAiQ2xhaW1lZEttIjogMTA4LjAsICJXYXJyYW50eUttIjogbnVsbCwgIkxpc3RlZCI6IDEwMjExM30sIHsiTWFrZXIiOiAiQXRoZXIgRW5lcmd5IiwgIk1vZGVsIjogIktvbmFyYyBTIDEwMCIsICJTaG93cm9vbSI6IDk5OTk5LCAiQ2xhaW1lZEttIjogMTAwLjAsICJXYXJyYW50eUttIjogMzAwMDAuMCwgIkxpc3RlZCI6IDEwNzk0M30sIHsiTWFrZXIiOiAiSGVybyBNb3RvQ29ycCIsICJNb2RlbCI6ICJWWDIgR28gMi4yIiwgIlNob3dyb29tIjogMTA0OTk5LCAiQ2xhaW1lZEttIjogOTMuMCwgIldhcnJhbnR5S20iOiAzMDAwMC4wLCAiTGlzdGVkIjogMTE1MDAwfSwgeyJNYWtlciI6ICJCYWphaiBBdXRvIiwgIk1vZGVsIjogIkNoZXRhayBDMjUwMSIsICJTaG93cm9vbSI6IDk5ODAyLCAiQ2xhaW1lZEttIjogMTEzLjAsICJXYXJyYW50eUttIjogNTAwMDAuMCwgIkxpc3RlZCI6IDExNzU4MX0sIHsiTWFrZXIiOiAiVFZTIE1vdG9yIiwgIk1vZGVsIjogImlRdWJlIDIuMyIsICJTaG93cm9vbSI6IDExMzA2MCwgIkNsYWltZWRLbSI6IDExNC4wLCAiV2FycmFudHlLbSI6IDMwMDAwLjAsICJMaXN0ZWQiOiAxMjM3Njh9XQ==\", BinaryEncoding.Base64)),",
+                "    Data = Table.FromRecords(Rows),",
+                "    Typed = Table.TransformColumnTypes(Data, {{\"Maker\", type text}, {\"Model\", type text}, {\"Showroom\", Int64.Type}, {\"ClaimedKm\", Int64.Type}, {\"WarrantyKm\", Int64.Type}, {\"Listed\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Manufacturer",
+        "columns": [
+          {
+            "name": "Maker",
+            "dataType": "string",
+            "sourceColumn": "Maker",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Manufacturer",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Rows = Json.Document(Binary.FromText(\"W3siTWFrZXIiOiAiT2xhIEVsZWN0cmljIn0sIHsiTWFrZXIiOiAiQXRoZXIgRW5lcmd5In0sIHsiTWFrZXIiOiAiSGVybyBNb3RvQ29ycCJ9LCB7Ik1ha2VyIjogIkJhamFqIEF1dG8ifSwgeyJNYWtlciI6ICJUVlMgTW90b3IifV0=\", BinaryEncoding.Base64)),",
+                "    Data = Table.FromRecords(Rows),",
+                "    Typed = Table.TransformColumnTypes(Data, {{\"Maker\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Monthly",
+        "measures": [
+          {
+            "name": "Monthly volume",
+            "expression": "SUM(Monthly[Units])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Monthly share",
+            "expression": "DIVIDE([Monthly volume], SUM(Monthly[AllUnits]))",
+            "formatString": "0.00%"
+          }
+        ],
+        "columns": [
+          {
+            "name": "FY",
+            "dataType": "string",
+            "sourceColumn": "FY",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Period",
+            "dataType": "string",
+            "sourceColumn": "Period",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Units",
+            "dataType": "int64",
+            "sourceColumn": "Units",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AllUnits",
+            "dataType": "int64",
+            "sourceColumn": "AllUnits",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Monthly",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Rows = Json.Document(Binary.FromText(\"W3siRlkiOiAiRlkyMyIsICJQZXJpb2QiOiAiMjAyMi0wNCIsICJVbml0cyI6IDU2MTI1LCAiQWxsVW5pdHMiOiAxMzc0OTgwfSwgeyJGWSI6ICJGWTIzIiwgIlBlcmlvZCI6ICIyMDIyLTA1IiwgIlVuaXRzIjogNDQ1MjMsICJBbGxVbml0cyI6IDE0MTM2MTd9LCB7IkZZIjogIkZZMjMiLCAiUGVyaW9kIjogIjIwMjItMDYiLCAiVW5pdHMiOiA0NjUzMSwgIkFsbFVuaXRzIjogMTI3NzIxNH0sIHsiRlkiOiAiRlkyMyIsICJQZXJpb2QiOiAiMjAyMi0wNyIsICJVbml0cyI6IDQ4NjkzLCAiQWxsVW5pdHMiOiAxMTgzODA1fSwgeyJGWSI6ICJGWTIzIiwgIlBlcmlvZCI6ICIyMDIyLTA4IiwgIlVuaXRzIjogNTQ4NjIsICJBbGxVbml0cyI6IDEyMjU3MDZ9LCB7IkZZIjogIkZZMjMiLCAiUGVyaW9kIjogIjIwMjItMDkiLCAiVW5pdHMiOiA1NjE5NywgIkFsbFVuaXRzIjogMTEyODQxNH0sIHsiRlkiOiAiRlkyMyIsICJQZXJpb2QiOiAiMjAyMi0xMCIsICJVbml0cyI6IDgwMDA5LCAiQWxsVW5pdHMiOiAxNzc4Njk2fSwgeyJGWSI6ICJGWTIzIiwgIlBlcmlvZCI6ICIyMDIyLTExIiwgIlVuaXRzIjogODAzODUsICJBbGxVbml0cyI6IDE5MjUwNzB9LCB7IkZZIjogIkZZMjMiLCAiUGVyaW9kIjogIjIwMjItMTIiLCAiVW5pdHMiOiA2Nzg3MCwgIkFsbFVuaXRzIjogMTE4ODkwNn0sIHsiRlkiOiAiRlkyMyIsICJQZXJpb2QiOiAiMjAyMy0wMSIsICJVbml0cyI6IDY3ODI2LCAiQWxsVW5pdHMiOiAxMzIxNDIxfSwgeyJGWSI6ICJGWTIzIiwgIlBlcmlvZCI6ICIyMDIzLTAyIiwgIlVuaXRzIjogNjkxNzcsICJBbGxVbml0cyI6IDEzMjEwMTR9LCB7IkZZIjogIkZZMjMiLCAiUGVyaW9kIjogIjIwMjMtMDMiLCAiVW5pdHMiOiA4OTYxNiwgIkFsbFVuaXRzIjogMTUwMTI5M30sIHsiRlkiOiAiRlkyNCIsICJQZXJpb2QiOiAiMjAyMy0wNCIsICJVbml0cyI6IDcwMjQ5LCAiQWxsVW5pdHMiOiAxMjgwNDkyfSwgeyJGWSI6ICJGWTI0IiwgIlBlcmlvZCI6ICIyMDIzLTA1IiwgIlVuaXRzIjogMTExMzYxLCAiQWxsVW5pdHMiOiAxNTQ2NzY1fSwgeyJGWSI6ICJGWTI0IiwgIlBlcmlvZCI6ICIyMDIzLTA2IiwgIlVuaXRzIjogNDc5MjUsICJBbGxVbml0cyI6IDEzNjMzNjh9LCB7IkZZIjogIkZZMjQiLCAiUGVyaW9kIjogIjIwMjMtMDciLCAiVW5pdHMiOiA1NzI2MSwgIkFsbFVuaXRzIjogMTI4MDY1MX0sIHsiRlkiOiAiRlkyNCIsICJQZXJpb2QiOiAiMjAyMy0wOCIsICJVbml0cyI6IDY1ODg5LCAiQWxsVW5pdHMiOiAxMzE2MDg5fSwgeyJGWSI6ICJGWTI0IiwgIlBlcmlvZCI6ICIyMDIzLTA5IiwgIlVuaXRzIjogNjcwMjYsICJBbGxVbml0cyI6IDEzNjc1NzF9LCB7IkZZIjogIkZZMjQiLCAiUGVyaW9kIjogIjIwMjMtMTAiLCAiVW5pdHMiOiA3ODIyOCwgIkFsbFVuaXRzIjogMTU2NDA3OH0sIHsiRlkiOiAiRlkyNCIsICJQZXJpb2QiOiAiMjAyMy0xMSIsICJVbml0cyI6IDk2MjM4LCAiQWxsVW5pdHMiOiAyMzI0OTgxfSwgeyJGWSI6ICJGWTI0IiwgIlBlcmlvZCI6ICIyMDIzLTEyIiwgIlVuaXRzIjogODA5NDIsICJBbGxVbml0cyI6IDE1MjAwNTR9LCB7IkZZIjogIkZZMjQiLCAiUGVyaW9kIjogIjIwMjQtMDEiLCAiVW5pdHMiOiA4NjY1NCwgIkFsbFVuaXRzIjogMTUyNjI4NH0sIHsiRlkiOiAiRlkyNCIsICJQZXJpb2QiOiAiMjAyNC0wMiIsICJVbml0cyI6IDg5MjY0LCAiQWxsVW5pdHMiOiAxNTA3MzcwfSwgeyJGWSI6ICJGWTI0IiwgIlBlcmlvZCI6ICIyMDI0LTAzIiwgIlVuaXRzIjogMTQ5NDM3LCAiQWxsVW5pdHMiOiAxNTk1NzE3fSwgeyJGWSI6ICJGWTI1IiwgIlBlcmlvZCI6ICIyMDI0LTA0IiwgIlVuaXRzIjogNjc0OTYsICJBbGxVbml0cyI6IDE3MDEyNTd9LCB7IkZZIjogIkZZMjUiLCAiUGVyaW9kIjogIjIwMjQtMDUiLCAiVW5pdHMiOiA4MTQ1OCwgIkFsbFVuaXRzIjogMTU5ODUxMn0sIHsiRlkiOiAiRlkyNSIsICJQZXJpb2QiOiAiMjAyNC0wNiIsICJVbml0cyI6IDg1MDg1LCAiQWxsVW5pdHMiOiAxNDM2NjYwfSwgeyJGWSI6ICJGWTI1IiwgIlBlcmlvZCI6ICIyMDI0LTA3IiwgIlVuaXRzIjogMTE1ODk3LCAiQWxsVW5pdHMiOiAxNTE0NzU4fSwgeyJGWSI6ICJGWTI1IiwgIlBlcmlvZCI6ICIyMDI0LTA4IiwgIlVuaXRzIjogOTM0MjUsICJBbGxVbml0cyI6IDEzOTczMDV9LCB7IkZZIjogIkZZMjUiLCAiUGVyaW9kIjogIjIwMjQtMDkiLCAiVW5pdHMiOiA5NjA4MiwgIkFsbFVuaXRzIjogMTI2MjI2OH0sIHsiRlkiOiAiRlkyNSIsICJQZXJpb2QiOiAiMjAyNC0xMCIsICJVbml0cyI6IDE0NDk4NCwgIkFsbFVuaXRzIjogMjEzNjAyMH0sIHsiRlkiOiAiRlkyNSIsICJQZXJpb2QiOiAiMjAyNC0xMSIsICJVbml0cyI6IDEyNjk3OCwgIkFsbFVuaXRzIjogMjcxNDEyMH0sIHsiRlkiOiAiRlkyNSIsICJQZXJpb2QiOiAiMjAyNC0xMiIsICJVbml0cyI6IDc3OTQ2LCAiQWxsVW5pdHMiOiAxMjU3NTk0fSwgeyJGWSI6ICJGWTI1IiwgIlBlcmlvZCI6ICIyMDI1LTAxIiwgIlVuaXRzIjogMTAyNTIxLCAiQWxsVW5pdHMiOiAxNTkxNDg2fSwgeyJGWSI6ICJGWTI1IiwgIlBlcmlvZCI6ICIyMDI1LTAyIiwgIlVuaXRzIjogODA1NDEsICJBbGxVbml0cyI6IDE0MTA2OTR9LCB7IkZZIjogIkZZMjUiLCAiUGVyaW9kIjogIjIwMjUtMDMiLCAiVW5pdHMiOiAxMzg0NTksICJBbGxVbml0cyI6IDE1NzA5Nzh9LCB7IkZZIjogIkZZMjYiLCAiUGVyaW9kIjogIjIwMjUtMDQiLCAiVW5pdHMiOiA5NjQ1NywgIkFsbFVuaXRzIjogMTc1MDI2Nn0sIHsiRlkiOiAiRlkyNiIsICJQZXJpb2QiOiAiMjAyNS0wNSIsICJVbml0cyI6IDEwNDg5NywgIkFsbFVuaXRzIjogMTcxNTU2OX0sIHsiRlkiOiAiRlkyNiIsICJQZXJpb2QiOiAiMjAyNS0wNiIsICJVbml0cyI6IDExMDcyMiwgIkFsbFVuaXRzIjogMTUwODM3N30sIHsiRlkiOiAiRlkyNiIsICJQZXJpb2QiOiAiMjAyNS0wNyIsICJVbml0cyI6IDEwODUxMywgIkFsbFVuaXRzIjogMTQxNzc2M30sIHsiRlkiOiAiRlkyNiIsICJQZXJpb2QiOiAiMjAyNS0wOCIsICJVbml0cyI6IDEwOTY3NCwgIkFsbFVuaXRzIjogMTQzMjUyMH0sIHsiRlkiOiAiRlkyNiIsICJQZXJpb2QiOiAiMjAyNS0wOSIsICJVbml0cyI6IDEwOTg4MCwgIkFsbFVuaXRzIjogMTM0NTEyNn0sIHsiRlkiOiAiRlkyNiIsICJQZXJpb2QiOiAiMjAyNS0xMCIsICJVbml0cyI6IDE1MDg4OSwgIkFsbFVuaXRzIjogMzIzOTg2M30sIHsiRlkiOiAiRlkyNiIsICJQZXJpb2QiOiAiMjAyNS0xMSIsICJVbml0cyI6IDEyNDkwNywgIkFsbFVuaXRzIjogMjY0NDE3MH0sIHsiRlkiOiAiRlkyNiIsICJQZXJpb2QiOiAiMjAyNS0xMiIsICJVbml0cyI6IDEwNDc0MywgIkFsbFVuaXRzIjogMTM5MTQxMH0sIHsiRlkiOiAiRlkyNiIsICJQZXJpb2QiOiAiMjAyNi0wMSIsICJVbml0cyI6IDEyOTI3NCwgIkFsbFVuaXRzIjogMTkyMjczMn0sIHsiRlkiOiAiRlkyNiIsICJQZXJpb2QiOiAiMjAyNi0wMiIsICJVbml0cyI6IDExODQyNywgIkFsbFVuaXRzIjogMTc2OTA1M30sIHsiRlkiOiAiRlkyNiIsICJQZXJpb2QiOiAiMjAyNi0wMyIsICJVbml0cyI6IDE5OTQzMSwgIkFsbFVuaXRzIjogMjAyNjQ5OX1d\", BinaryEncoding.Base64)),",
+                "    Data = Table.FromRecords(Rows),",
+                "    Typed = Table.TransformColumnTypes(Data, {{\"FY\", type text}, {\"Period\", type text}, {\"Units\", Int64.Type}, {\"AllUnits\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Horizon",
+        "measures": [],
+        "columns": [
+          {
+            "name": "Elapsed",
+            "dataType": "int64",
+            "sourceColumn": "Elapsed",
+            "summarizeBy": "none",
+            "formatString": "#,##0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Horizon",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Rows = Json.Document(Binary.FromText(\"W3siRWxhcHNlZCI6IDB9LCB7IkVsYXBzZWQiOiAxfSwgeyJFbGFwc2VkIjogMn0sIHsiRWxhcHNlZCI6IDN9LCB7IkVsYXBzZWQiOiA0fSwgeyJFbGFwc2VkIjogNX0sIHsiRWxhcHNlZCI6IDZ9LCB7IkVsYXBzZWQiOiA3fSwgeyJFbGFwc2VkIjogOH1d\", BinaryEncoding.Base64)),",
+                "    Data = Table.FromRecords(Rows),",
+                "    Typed = Table.TransformColumnTypes(Data, {{\"Elapsed\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "47d0fa4c-280d-4e26-a777-9fa0f8d18c07",
+        "fromTable": "Brands",
+        "fromColumn": "Maker",
+        "toTable": "Manufacturer",
+        "toColumn": "Maker",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "a363574f-11bb-4204-ab5e-a0bca48f9f06",
+        "fromTable": "Quotes",
+        "fromColumn": "Maker",
+        "toTable": "Manufacturer",
+        "toColumn": "Maker",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "fbcac289-eb4f-42cd-87bb-2f97471c0ec4",
+        "fromTable": "Monthly",
+        "fromColumn": "FY",
+        "toTable": "Market",
+        "toColumn": "FY",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ]
+  }
+}

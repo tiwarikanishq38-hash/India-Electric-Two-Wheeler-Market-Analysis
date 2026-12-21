@@ -1,0 +1,39 @@
+INDIA ELECTRIC TWO-WHEELERS
+Power BI Desktop project, version 3
+
+Extract the entire EV_Final folder beside your earlier version. Open EV.pbip
+in Power BI Desktop, select Home > Refresh and save. Keep EV.Report and
+EV.SemanticModel together. The import uses embedded data, so no local CSV
+paths or credentials are needed. Refresh reloads the saved study snapshot.
+For a presentation, collapse the editing panes and use Fit to page.
+
+FIRST LOOK
+01 Executive    FY26 reference figures stay fixed when a chart is selected.
+02 Market       Select a year to inspect its 12 months. Cards use the latest year.
+03 Competition  Manufacturer filters the FADA figures and the Bengaluru offers.
+                The fiscal year applies to registrations only.
+04 Geography    Select a state or compare all 17 scored markets. Use the bar
+                charts' scrollbars to see smaller markets.
+05 Finance      Choose one distance and one term. The curve starts at purchase.
+                Clear both filters to return to 5 years and 8,000 km per year.
+                Multiple selections use the maximum selected value per filter
+                for the cards and curve. The table retains all matching cases.
+
+DESKTOP CHECKS
+Clear slicers and click empty canvas space between tests.
+1. Executive should show 14,67,814, 6.62%, 84.08% and ₹48,042.
+2. On Market, FY25 gives 12,10,872 registrations and 6.18% adoption.
+   FY23 growth and annual gain are blank because FY22 is incomplete.
+3. On Competition, choose TVS Motor and FY26. Look for 24.36%, 3,41,513
+   registrations and one iQube 2.3 listing at ₹1,23,768. Switch to FY25.
+   Share changes to 20.68% while the December 2026 quote stays fixed.
+4. On Geography, Karnataka should show 1,86,513 registrations, 38,031
+   additional units and 13.09% adoption. Clear all to get 36 regions.
+5. On Finance, at 5 years and 8,000 km/year, expect ₹48,042 savings,
+   19.7 months to payback, 2,626 annual km at parity and ₹53,042
+   with full support. At 3 years and 3,000 km/year, petrol saves ₹7,388.
+   A payback beyond the selected term means the EV has yet to break even.
+
+See Notes/Method.md for definitions and assumptions. The project was
+checked structurally and against the SQL and Excel results. Confirm rendering
+and slicer interactions in Power BI Desktop before presenting.

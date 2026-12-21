@@ -1,0 +1,6 @@
+﻿name,variant_id,model,price_id,inr,incentives,listing_month,battery_kwh,claimed_range_km,range_basis,top_speed_kmh,charge_start_pct,charge_end_pct,charge_minutes,standard_battery_years,standard_battery_km,terms,price_per_claimed_km,price_source,spec_source,warranty_source
+Ola Electric,OL01,S1 X 2,Q37,89999,before separately displayed discounts,,2.0,108.0,IDC,101,0.0,80.0,270.0,3.0,,Battery kilometre limit disputed. FAQ 50000 vs 40000 in O03 and selected O04 cards. Confirm the delivered vehicle’s warranty.,833.324074074074,O01,O01,O02
+Bajaj Auto,BJ01,Chetak C2501,Q01,99802,unconfirmed,2026-12,2.5,113.0,IDC,60,0.0,80.0,145.0,3.0,50000.0,Lithium-ion battery and product. Check maintenance conditions.,883.2035398230089,P01,B01,B04
+Ather Energy,AT01,Konarc S 100,Q02,99999,unconfirmed,2026-12,2.1,100.0,IDC,70,0.0,80.0,240.0,3.0,30000.0,Stack Pro battery upgrade to 5 years or 60000 km is conditional. Optional extended warranty is separate.,999.99,P01,A01,A01
+Hero MotoCorp,HM01,VX2 Go 2.2,Q03,104999,unconfirmed,2026-12,2.2,93.0,certified,70,0.0,80.0,187.0,3.0,30000.0,VX2 published standard. Optional H07 cover differs on Go versions.,1129.021505376344,P01,H01,H02
+TVS Motor,TV03,iQube 2.3,Q04,113060,unconfirmed,2026-12,2.3,114.0,IDC,68,10.0,80.0,145.0,3.0,30000.0,"Core components only, including motor, controller, battery and charger.",991.7543859649123,P01,T01,T02

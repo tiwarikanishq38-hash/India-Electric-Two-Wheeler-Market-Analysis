@@ -1,0 +1,21 @@
+# India electric two-wheelers | Python and SQL analysis
+
+## Start here
+Extract the ZIP inside your existing Python folder. Keep Python/EV_Analysis and Raw_Data under the same project root. Open EV_Analysis/02_Analysis.ipynb in VS Code and choose the existing Python kernel. The saved results are ready to view. The notebook initially reads the bundled SQLite database and charts. To regenerate them, run the optional final cell and then run the display cells again. Alternatively run python run_analysis.py in this folder with pandas, numpy and matplotlib installed. SQLite is built into Python. Keep analysis.sql beside the script. Close any external database viewer before rebuilding. Rebuilding replaces generated Results files. Keep edits in a separate folder.
+
+Inputs are the original India_E2W_Competitor_Database.json, India_E2W_Geographic_Database.json and India_E2W_Commercial_Evidence.json in Raw_Data. Use the existing project copies. Earlier extraction exports and the KPI dictionary are unnecessary for this run. Analysis uses the December 2026 project snapshot, without live data refresh.
+
+## Decision brief
+Madhya Pradesh added 40,711 registrations in FY26, ahead of Tamil Nadu by 910. It merits a second look. It places fourth under demand-only weights and eighth under base weights in the matched set of 17. The MP income and public charging density percentile scores are 18.75 and 31.25. Those measures describe FY24 per capita NSDP and March 2026 public sites per lakh FY26 two-wheelers. They do not measure willingness to pay or at-home charging. Karnataka remains the first validation market. MP lacks a matched city cost scenario in this study.
+
+Ather gained 5.66 points of share in FY26 and Hero gained 6.06. The five together held 84.08%. Five-year Bengaluru model savings at 8,000 km/year without purchase support are about INR 48,042, using equal service cost and 12% charging loss. The combined stress case shows a loss of about INR 9,377. Unverified resale, uncovered battery work, setup, renewals, downtime and financing are outside the cash comparison. Customer savings do not establish OEM profitability.
+
+## How to use the tables
+- monthly is one state or UT per month. Missing growth remains blank where no comparison exists or the denominator is zero. Preserve e2w_basis when interpreting inferred zero counts. Annual covers FY23–26. FY22 and FY27 are incomplete in this panel. Market effect holds prior penetration constant, and adoption effect is the residual.
+- fy26_markets covers 36 regions. rank_base and rank_demand cover 17 matched regions. Blank ranks mean unscored. The former uses seven weighted percentiles. The latter uses the first four. Base weight order is volume 30, adoption 20, annual penetration gain 15, recent penetration gain 10, income 10, public charging 10 and largest tracked share 5. Smaller leader shares score higher. ex_TS is a separate inherited scenario. Seven standard scenarios were recalculated.
+- manufacturer_trend uses only main national snapshots. FY26 FADA is 1,401,818, excluding Telangana. The geographic panel has 1,467,814. Telangana explains 63,725 of the 65,996 difference. Never mix those denominators. Use snapshots for context only.
+- Join variants to manufacturers on maker_id, prices to variants on variant_id, and warranties on warranty_id. Use product_quotes as a convenience view of pricing. Do not append it to prices. Repeated prices reflect different offers. Keep price_basis and incentives. Network metrics overlap. Financial figures differ by reporting scope.
+- tco and sensitivity are scenarios. INR per claimed km is a price comparison, not operating cost. No primary consumer responses are represented.
+- sources_II belongs to competitor tables, sources_III to geographic tables and sources_V to commercial tables. Use phase-specific identifiers. These contain URLs and date fields where published.
+- audit.csv lists tested conditions. column_profile.csv summarises the tables before export. Checks verify internal consistency and cannot establish independent source accuracy. Percentage fields store 13.09 for 13.09%. Keep id and month as text when importing.
+- SQL uses unique indexes, aggregates, CTEs, joins, LAG and RANK. See analysis.sql. Use SQLite syntax. Do not treat this as a MySQL deployment.

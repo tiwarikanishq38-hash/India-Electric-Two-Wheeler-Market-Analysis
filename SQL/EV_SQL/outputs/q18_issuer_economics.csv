@@ -1,0 +1,9 @@
+﻿company_scope,period,operating_revenue_cr,issuer_gross_cr,ebitda_cr,ebitda_pct,definition,sources,limitation
+Ather,FY26,3672.0,925.0,,-6.7,Adjusted gross and EBITDA margin on total income 3823 cr,F5,Check total income denominator
+Bajaj standalone,FY26,58732.0,,12019.0,20.5,EBITDA,F2 F3,Diversified operations
+Hero,FY26,46830.0,,6871.0,14.672218663250053,"EBITDA, ratio calculated",F4,Diversified operations
+Ola auto,FY26,2245.0,682.0,-427.0,-19.020044543429844,"Quarter sums, operating EBITDA, margin calculated",F8,Overlapping group and auto scopes
+Ola consolidated,FY26,2253.0,690.0,-992.0,-44.03018197958278,"Quarter sums, operating EBITDA, margin calculated",F8 F9,Overlapping group and auto scopes
+TVS,FY26,47270.0,,,12.9,Operating EBITDA,F1,Diversified operations
+Ather,Q2 FY27,,,,4.9,Including other income,F7,Check total income denominator
+Ola auto,Q2 FY27,420.0,125.0,-120.0,,Operating EBITDA,F8,Overlapping group and auto scopes

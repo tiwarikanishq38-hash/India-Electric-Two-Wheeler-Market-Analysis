@@ -1,0 +1,15 @@
+﻿warranty_id,source_id,standard_battery_years,standard_battery_km,standard_vehicle_years,standard_vehicle_km,terms
+IQ23,T02,3,30000,,,"Core components only, including motor, controller, battery and charger."
+IQ50,T02,3,50000,,,"Listed 3.1, 3.5 and ST 5.3 core components. No extension assumed."
+IQ47,T02,,,,,FAQ lacks a specific S 4.7 mileage limit.
+ORB1,T04,3,35000,3,35000,Includes charger. Extension excluded.
+ORB2,T04,3,50000,3,50000,Includes charger. Extension excluded.
+TVX,T07,3,50000,,,Key electric components. Historical manual.
+CH,B04,3,50000,3,50000,Lithium-ion battery and product. Check maintenance conditions.
+KON,A01,3,30000,3,30000,Stack Pro battery upgrade to 5 years or 60000 km is conditional. Optional extended warranty is separate.
+RIZ,A02,3,30000,3,30000,Current terms. No add-ons included.
+RIZOLD,A04,3,30000,3,30000,"Earlier specification sheet, no optional Eight70."
+A450,A03,3,30000,3,30000,Original sheet for the specified 450 pack and trim.
+OS,O02,3,,3,40000,Battery kilometre limit disputed. FAQ 50000 vs 40000 in O03 and selected O04 cards. Confirm the delivered vehicle’s warranty.
+OR,O05,3,50000,,,Motorcycle battery specification. Scooter terms not transferred.
+VX,H02,3,30000,5,50000,VX2 published standard. Optional H07 cover differs on Go versions.

@@ -1,0 +1,26 @@
+﻿test,status
+36 unique regions,PASS
+59 consecutive months for every region,PASS
+Fiscal labels follow April to March,PASS
+Valid registration counts,PASS
+Monthly penetration reconciles,PASS
+e2w growth and null positions,PASS
+all2w growth and null positions,PASS
+Four complete years per region,PASS
+All 144 region-years match published panel,PASS
+17 scored markets,PASS
+base scores and ranks,PASS
+scale scores and ranks,PASS
+momentum scores and ranks,PASS
+ecosystem scores and ranks,PASS
+demand scores and ranks,PASS
+no_charging scores and ranks,PASS
+no_oem scores and ranks,PASS
+Five manufacturers per main year,PASS
+Reported shares reconcile,PASS
+Unique variant and quote keys,PASS
+Every price has a product,PASS
+On-road quote lines reconcile,PASS
+27 cash TCO cases,PASS
+19 sensitivity cases,PASS
+SQL matches pandas for 36 changes,PASS

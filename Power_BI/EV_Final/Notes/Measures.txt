@@ -1,0 +1,97 @@
+Market  /  Registrations = SUM(Market[Units])
+
+Market  /  EV penetration = DIVIDE([Registrations], SUM(Market[Total2W]))
+
+Market  /  YoY growth = SELECTEDVALUE(Market[Growth])
+
+Market  /  Annual gain = SELECTEDVALUE(Market[GainPP])
+
+Market  /  Panel registrations = VAR latestFY = MAXX(VALUES(Market[FY]), Market[FY]) RETURN CALCULATE([Registrations], Market[FY] = latestFY)
+
+Market  /  Panel adoption = VAR latestFY = MAXX(VALUES(Market[FY]), Market[FY]) RETURN CALCULATE([EV penetration], Market[FY] = latestFY)
+
+Market  /  Panel growth = VAR latestFY = MAXX(VALUES(Market[FY]), Market[FY]) RETURN CALCULATE([YoY growth], Market[FY] = latestFY)
+
+Market  /  Panel gain = VAR latestFY = MAXX(VALUES(Market[FY]), Market[FY]) RETURN CALCULATE([Annual gain], Market[FY] = latestFY)
+
+Market  /  FY26 electric units = CALCULATE([Registrations], REMOVEFILTERS(Market), Market[FY] = "FY26")
+
+Market  /  FY26 electric share = CALCULATE([EV penetration], REMOVEFILTERS(Market), Market[FY] = "FY26")
+
+Brands  /  Brand units = SUM(Brands[Units])
+
+Brands  /  National share = IF(HASONEVALUE(Brands[FY]), DIVIDE([Brand units], MAX(Brands[National])))
+
+Brands  /  Share shift = SELECTEDVALUE(Brands[ChangePP])
+
+Brands  /  Latest combined share = VAR latestFY = MAXX(VALUES(Brands[FY]), Brands[FY]) RETURN CALCULATE([National share], Brands[FY] = latestFY)
+
+Brands  /  Latest volume = VAR latestFY = MAXX(VALUES(Brands[FY]), Brands[FY]) RETURN CALCULATE([Brand units], Brands[FY] = latestFY)
+
+Brands  /  FY26 five makers = CALCULATE([National share], REMOVEFILTERS(Brands), Brands[FY] = "FY26")
+
+Brands  /  FY26 share = CALCULATE([National share], Brands[FY] = "FY26")
+
+States  /  State units = SUM(States[Units])
+
+States  /  Net additions = SUM(States[Added])
+
+States  /  EV share = SELECTEDVALUE(States[Adoption])
+
+States  /  Unit growth = SELECTEDVALUE(States[Growth])
+
+States  /  Base rank = SELECTEDVALUE(States[Priority])
+
+States  /  Demand rank = SELECTEDVALUE(States[Demand])
+
+States  /  Recent gain = SELECTEDVALUE(States[RecentPP])
+
+States  /  Adoption effect = SUM(States[Effect])
+
+States  /  Weighted adoption = DIVIDE([State units], SUM(States[AllUnits]))
+
+States  /  Markets shown = DISTINCTCOUNT(States[Region])
+
+Riders  /  No grant = SELECTEDVALUE(Riders[Cash])
+
+Riders  /  Half grant = SELECTEDVALUE(Riders[Half])
+
+Riders  /  Full grant = SELECTEDVALUE(Riders[FullSupport])
+
+Riders  /  Parity km = SELECTEDVALUE(Riders[Parity])
+
+Riders  /  Scenario label = FORMAT([Scenario years],"0") & " yr / " & FORMAT([Scenario km],"#,##0") & " km"
+
+Riders  /  Selected saving = VAR y = [Scenario years] VAR d = [Scenario km] RETURN CALCULATE([No grant], Riders[Years] = y, Riders[Km] = d)
+
+Riders  /  Selected parity = VAR y = [Scenario years] VAR d = [Scenario km] RETURN CALCULATE([Parity km], Riders[Years] = y, Riders[Km] = d)
+
+Riders  /  With support = VAR y = [Scenario years] VAR d = [Scenario km] RETURN CALCULATE([Full grant], Riders[Years] = y, Riders[Km] = d)
+
+Riders  /  Reference saving = CALCULATE([No grant], REMOVEFILTERS(Riders), Riders[Years] = 5, Riders[Km] = 8000)
+
+Riders  /  Payback months = DIVIDE(23480 * 12 * [Scenario years], [Selected saving] + 23480)
+
+Riders  /  Activa cost = VAR elapsedYears = SELECTEDVALUE(Horizon[Elapsed]) RETURN IF(NOT ISBLANK(elapsedYears) && elapsedYears <= [Scenario years], 99101 + elapsedYears * (2789.4 + [Scenario km] * DIVIDE(111.68,54.4)))
+
+Riders  /  Chetak cost = VAR elapsedYears = SELECTEDVALUE(Horizon[Elapsed]) RETURN IF(NOT ISBLANK(elapsedYears) && elapsedYears <= [Scenario years], 122581 + elapsedYears * (2789.4 + [Scenario km] * DIVIDE(0.03 * 7.77,0.88)))
+
+Riders  /  Scenario years = IF(ISFILTERED(Riders[Years]), MAX(Riders[Years]), 5)
+
+Riders  /  Scenario km = IF(ISFILTERED(Riders[Km]), MAX(Riders[Km]), 8000)
+
+Quotes  /  On road = SELECTEDVALUE(Quotes[Listed])
+
+Quotes  /  Ex showroom = SELECTEDVALUE(Quotes[Showroom])
+
+Quotes  /  Claimed range = SELECTEDVALUE(Quotes[ClaimedKm])
+
+Quotes  /  Battery km = SELECTEDVALUE(Quotes[WarrantyKm])
+
+Quotes  /  Lowest listing = MIN(Quotes[Listed])
+
+Quotes  /  Highest listing = MAX(Quotes[Listed])
+
+Monthly  /  Monthly volume = SUM(Monthly[Units])
+
+Monthly  /  Monthly share = DIVIDE([Monthly volume], SUM(Monthly[AllUnits]))

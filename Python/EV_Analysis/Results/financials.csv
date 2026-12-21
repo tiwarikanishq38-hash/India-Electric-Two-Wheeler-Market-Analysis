@@ -1,0 +1,9 @@
+﻿company_scope,sources,period,vehicles,vehicle_basis,operating_revenue_cr,issuer_gross_cr,ebitda_cr,ebitda_pct,definition
+TVS,F1,FY26,5889000,2W+3W rounded,47270,,,12.9,Operating EBITDA
+Bajaj standalone,F2 F3,FY26,5117667,2W+CV,58732,,12019,20.5,EBITDA
+Hero,F4,FY26,6469000,2W rounded,46830,,6871,14.67221866,"EBITDA, ratio calculated"
+Ather,F5,FY26,263000,units sold rounded,3672,925,,-6.7,Adjusted gross and EBITDA margin on total income 3823 cr
+Ola consolidated,F8 F9,FY26,173794,deliveries,2253,690,-992,-44.03018198,"Quarter sums, operating EBITDA, margin calculated"
+Ola auto,F8,FY26,,same vehicles as group,2245,682,-427,-19.02004454,"Quarter sums, operating EBITDA, margin calculated"
+Ather,F7,Q2 FY27,,not extracted,,,,4.9,Including other income
+Ola auto,F8,Q2 FY27,34667,deliveries,420,125,-120,,Operating EBITDA

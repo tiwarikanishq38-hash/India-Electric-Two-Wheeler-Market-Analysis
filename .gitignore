@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+**/.pbi/
+*.abf
+*.pbix
+~$*
+.env
+.DS_Store
+Cleaned_Data/

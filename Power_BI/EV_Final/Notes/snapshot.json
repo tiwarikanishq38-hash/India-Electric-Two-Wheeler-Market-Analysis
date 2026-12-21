@@ -1,0 +1,1079 @@
+{
+  "Market": [
+    {
+      "FY": "FY23",
+      "Units": 761814,
+      "Total2W": 16640136,
+      "Growth": null,
+      "GainPP": null
+    },
+    {
+      "FY": "FY24",
+      "Units": 1000474,
+      "Total2W": 18193420,
+      "Growth": 0.313278569309569,
+      "GainPP": 0.9209263086841206
+    },
+    {
+      "FY": "FY25",
+      "Units": 1210872,
+      "Total2W": 19591652,
+      "Growth": 0.21029831859698503,
+      "GainPP": 0.6814527518934757
+    },
+    {
+      "FY": "FY26",
+      "Units": 1467814,
+      "Total2W": 22163348,
+      "Growth": 0.21219583903170608,
+      "GainPP": 0.4421580299082972
+    }
+  ],
+  "Brands": [
+    {
+      "FY": "FY24",
+      "Maker": "Ola Electric",
+      "Units": 329947,
+      "National": 948518,
+      "ChangePP": null
+    },
+    {
+      "FY": "FY24",
+      "Maker": "TVS Motor",
+      "Units": 183189,
+      "National": 948518,
+      "ChangePP": null
+    },
+    {
+      "FY": "FY24",
+      "Maker": "Ather Energy",
+      "Units": 109161,
+      "National": 948518,
+      "ChangePP": null
+    },
+    {
+      "FY": "FY24",
+      "Maker": "Bajaj Auto",
+      "Units": 107188,
+      "National": 948518,
+      "ChangePP": null
+    },
+    {
+      "FY": "FY24",
+      "Maker": "Hero MotoCorp",
+      "Units": 17720,
+      "National": 948518,
+      "ChangePP": null
+    },
+    {
+      "FY": "FY25",
+      "Maker": "Ola Electric",
+      "Units": 344300,
+      "National": 1150790,
+      "ChangePP": -4.866950909754241
+    },
+    {
+      "FY": "FY25",
+      "Maker": "TVS Motor",
+      "Units": 237929,
+      "National": 1150790,
+      "ChangePP": 1.362094051458815
+    },
+    {
+      "FY": "FY25",
+      "Maker": "Bajaj Auto",
+      "Units": 231172,
+      "National": 1150790,
+      "ChangePP": 8.787537115582195
+    },
+    {
+      "FY": "FY25",
+      "Maker": "Ather Energy",
+      "Units": 131172,
+      "National": 1150790,
+      "ChangePP": -0.1101543282056987
+    },
+    {
+      "FY": "FY25",
+      "Maker": "Hero MotoCorp",
+      "Units": 48738,
+      "National": 1150790,
+      "ChangePP": 2.367000058848933
+    },
+    {
+      "FY": "FY26",
+      "Maker": "TVS Motor",
+      "Units": 341513,
+      "National": 1401818,
+      "ChangePP": 3.686874477016435
+    },
+    {
+      "FY": "FY26",
+      "Maker": "Bajaj Auto",
+      "Units": 289349,
+      "National": 1401818,
+      "ChangePP": 0.5528685419199917
+    },
+    {
+      "FY": "FY26",
+      "Maker": "Ather Energy",
+      "Units": 239178,
+      "National": 1401818,
+      "ChangePP": 5.663556005468887
+    },
+    {
+      "FY": "FY26",
+      "Maker": "Ola Electric",
+      "Units": 164295,
+      "National": 1401818,
+      "ChangePP": -18.198439965837117
+    },
+    {
+      "FY": "FY26",
+      "Maker": "Hero MotoCorp",
+      "Units": 144330,
+      "National": 1401818,
+      "ChangePP": 6.060738158618005
+    }
+  ],
+  "States": [
+    {
+      "Region": "Madhya Pradesh",
+      "Units": 114365,
+      "Added": 40711,
+      "Adoption": 0.08569247069154906,
+      "Growth": 0.5527330491215684,
+      "Priority": 8,
+      "Demand": 4,
+      "Effect": 36044.010373906836,
+      "RecentPP": 3.66069081011082,
+      "Coverage": "Scored",
+      "AllUnits": 1334598
+    },
+    {
+      "Region": "Tamil Nadu",
+      "Units": 158627,
+      "Added": 39801,
+      "Adoption": 0.08895292858228343,
+      "Growth": 0.33495194654368576,
+      "Priority": 3,
+      "Demand": 2,
+      "Effect": 16438.858123695707,
+      "RecentPP": 4.228783048645072,
+      "Coverage": "Scored",
+      "AllUnits": 1783269
+    },
+    {
+      "Region": "Karnataka",
+      "Units": 186513,
+      "Added": 38031,
+      "Adoption": 0.1308882446688688,
+      "Growth": 0.2561320564108781,
+      "Priority": 1,
+      "Demand": 1,
+      "Effect": 25460.834513027123,
+      "RecentPP": 4.588536635447566,
+      "Coverage": "Scored",
+      "AllUnits": 1424979
+    },
+    {
+      "Region": "Odisha",
+      "Units": 79503,
+      "Added": 23505,
+      "Adoption": 0.10495126880635967,
+      "Growth": 0.41974713382620804,
+      "Priority": 4,
+      "Demand": 3,
+      "Effect": 13081.893955834896,
+      "RecentPP": 9.08756358330429,
+      "Coverage": "Scored",
+      "AllUnits": 757523
+    },
+    {
+      "Region": "Uttar Pradesh",
+      "Units": 123840,
+      "Added": 20976,
+      "Adoption": 0.03899960225696342,
+      "Growth": 0.20391973868408772,
+      "Priority": 11,
+      "Demand": 11,
+      "Effect": 5979.847560806196,
+      "RecentPP": 2.0359260211984442,
+      "Coverage": "Scored",
+      "AllUnits": 3175417
+    },
+    {
+      "Region": "Kerala",
+      "Units": 86707,
+      "Added": 20756,
+      "Adoption": 0.14076862882617858,
+      "Growth": 0.3147185031311125,
+      "Priority": 2,
+      "Demand": 5,
+      "Effect": 7368.262704168026,
+      "RecentPP": 2.539478416388267,
+      "Coverage": "Scored",
+      "AllUnits": 615954
+    },
+    {
+      "Region": "Delhi",
+      "Units": 41243,
+      "Added": 14001,
+      "Adoption": 0.0725581575368614,
+      "Growth": 0.5139490492621688,
+      "Priority": 7,
+      "Demand": 9,
+      "Effect": 7240.942609325765,
+      "RecentPP": 4.418050574269626,
+      "Coverage": "Scored",
+      "AllUnits": 568413
+    },
+    {
+      "Region": "Maharashtra",
+      "Units": 225501,
+      "Added": 13465,
+      "Adoption": 0.09186536792833311,
+      "Growth": 0.06350336735271368,
+      "Priority": 6,
+      "Demand": 6,
+      "Effect": -24409.88319673804,
+      "RecentPP": 4.105115851631087,
+      "Coverage": "Scored",
+      "AllUnits": 2454690
+    },
+    {
+      "Region": "Andhra Pradesh",
+      "Units": 57414,
+      "Added": 10340,
+      "Adoption": 0.07487675734891364,
+      "Growth": 0.21965416153290565,
+      "Priority": 9,
+      "Demand": 8,
+      "Effect": 5350.746310033622,
+      "RecentPP": 4.9430436211762645,
+      "Coverage": "Scored",
+      "AllUnits": 766780
+    },
+    {
+      "Region": "Rajasthan",
+      "Units": 84569,
+      "Added": 8336,
+      "Adoption": 0.06820713211305887,
+      "Growth": 0.10934896960633847,
+      "Priority": 10,
+      "Demand": 10,
+      "Effect": 2493.681164126927,
+      "RecentPP": 3.5521470939143214,
+      "Coverage": "Scored",
+      "AllUnits": 1239885
+    },
+    {
+      "Region": "Gujarat",
+      "Units": 65853,
+      "Added": 7412,
+      "Adoption": 0.04275263807791338,
+      "Growth": 0.12682876747488922,
+      "Priority": 12,
+      "Demand": 12,
+      "Effect": -4691.739653178103,
+      "RecentPP": 2.178081155575761,
+      "Coverage": "Scored",
+      "AllUnits": 1540326
+    },
+    {
+      "Region": "Bihar",
+      "Units": 30384,
+      "Added": 7321,
+      "Adoption": 0.02368871605038374,
+      "Growth": 0.31743485236092445,
+      "Priority": 16,
+      "Demand": 14,
+      "Effect": 3744.115354654414,
+      "RecentPP": 1.6115540537287951,
+      "Coverage": "Scored",
+      "AllUnits": 1282636
+    },
+    {
+      "Region": "Punjab",
+      "Units": 28025,
+      "Added": 4675,
+      "Adoption": 0.04975685277475459,
+      "Growth": 0.20021413276231265,
+      "Priority": null,
+      "Demand": null,
+      "Effect": 567.0208445987564,
+      "RecentPP": 1.4008830111541712,
+      "Coverage": "Unscored",
+      "AllUnits": 563239
+    },
+    {
+      "Region": "Telangana",
+      "Units": 63725,
+      "Added": 3626,
+      "Adoption": 0.08792565814890446,
+      "Growth": 0.06033378259205644,
+      "Priority": 4,
+      "Demand": 7,
+      "Effect": 1708.2344649660852,
+      "RecentPP": 5.129653400020816,
+      "Coverage": "Scored",
+      "AllUnits": 724760
+    },
+    {
+      "Region": "West Bengal",
+      "Units": 27767,
+      "Added": 3613,
+      "Adoption": 0.026209079874122417,
+      "Growth": 0.14958184979713504,
+      "Priority": 14,
+      "Demand": 15,
+      "Effect": 2129.7577593703536,
+      "RecentPP": 1.5647511701802923,
+      "Coverage": "Scored",
+      "AllUnits": 1059442
+    },
+    {
+      "Region": "Uttarakhand",
+      "Units": 9464,
+      "Added": 1352,
+      "Adoption": 0.04393400614630433,
+      "Growth": 0.16666666666666669,
+      "Priority": null,
+      "Demand": null,
+      "Effect": 548.4526349624233,
+      "RecentPP": 1.4080630117744093,
+      "Coverage": "Unscored",
+      "AllUnits": 215414
+    },
+    {
+      "Region": "Jharkhand",
+      "Units": 12220,
+      "Added": 1219,
+      "Adoption": 0.02190965405337565,
+      "Growth": 0.11080810835378602,
+      "Priority": 17,
+      "Demand": 17,
+      "Effect": -919.5853347238672,
+      "RecentPP": 1.4014254761652238,
+      "Coverage": "Scored",
+      "AllUnits": 557745
+    },
+    {
+      "Region": "Puducherry",
+      "Units": 4727,
+      "Added": 847,
+      "Adoption": 0.07794542006760656,
+      "Growth": 0.21829896907216495,
+      "Priority": null,
+      "Demand": null,
+      "Effect": 121.98209288216526,
+      "RecentPP": 3.1793859043256445,
+      "Coverage": "Unscored",
+      "AllUnits": 60645
+    },
+    {
+      "Region": "Assam",
+      "Units": 3950,
+      "Added": 579,
+      "Adoption": 0.009890676722605329,
+      "Growth": 0.17175912192227827,
+      "Priority": null,
+      "Demand": null,
+      "Effect": 834.2495863063347,
+      "RecentPP": 0.6244743524166421,
+      "Coverage": "Unscored",
+      "AllUnits": 399366
+    },
+    {
+      "Region": "Chhattisgarh",
+      "Units": 33113,
+      "Added": 513,
+      "Adoption": 0.058255792064489,
+      "Growth": 0.015736196319018406,
+      "Priority": 13,
+      "Demand": 13,
+      "Effect": -509.5653215270721,
+      "RecentPP": 3.257946807531119,
+      "Coverage": "Scored",
+      "AllUnits": 568407
+    },
+    {
+      "Region": "Manipur",
+      "Units": 528,
+      "Added": 463,
+      "Adoption": 0.01772168893065718,
+      "Growth": 7.123076923076923,
+      "Priority": null,
+      "Demand": null,
+      "Effect": 442.3471915081822,
+      "RecentPP": 1.1756256439695785,
+      "Coverage": "Unscored",
+      "AllUnits": 29794
+    },
+    {
+      "Region": "Mizoram",
+      "Units": 885,
+      "Added": 230,
+      "Adoption": 0.036078271504280474,
+      "Growth": 0.3511450381679389,
+      "Priority": null,
+      "Demand": null,
+      "Effect": 160.73250991705734,
+      "RecentPP": 2.7449072721661363,
+      "Coverage": "Unscored",
+      "AllUnits": 24530
+    },
+    {
+      "Region": "Jammu & Kashmir",
+      "Units": 2879,
+      "Added": 153,
+      "Adoption": 0.02728237590735932,
+      "Growth": 0.05612619222303742,
+      "Priority": null,
+      "Demand": null,
+      "Effect": -211.3354568405221,
+      "RecentPP": 1.210537691849166,
+      "Coverage": "Unscored",
+      "AllUnits": 105526
+    },
+    {
+      "Region": "Tripura",
+      "Units": 524,
+      "Added": 69,
+      "Adoption": 0.015063531305697694,
+      "Growth": 0.15164835164835164,
+      "Priority": null,
+      "Demand": null,
+      "Effect": 124.79625706214689,
+      "RecentPP": 0.276472012831146,
+      "Coverage": "Unscored",
+      "AllUnits": 34786
+    },
+    {
+      "Region": "Arunachal Pradesh",
+      "Units": 64,
+      "Added": 41,
+      "Adoption": 0.003645892674034408,
+      "Growth": 1.782608695652174,
+      "Priority": null,
+      "Demand": null,
+      "Effect": 41.805398273871695,
+      "RecentPP": -0.08827411659416301,
+      "Coverage": "Unscored",
+      "AllUnits": 17554
+    },
+    {
+      "Region": "Andaman & Nicobar",
+      "Units": 87,
+      "Added": 35,
+      "Adoption": 0.012093411175979982,
+      "Growth": 0.673076923076923,
+      "Priority": null,
+      "Demand": null,
+      "Effect": 21.162618796198522,
+      "RecentPP": 0.2952819500424222,
+      "Coverage": "Unscored",
+      "AllUnits": 7194
+    },
+    {
+      "Region": "Lakshadweep",
+      "Units": 45,
+      "Added": 29,
+      "Adoption": 0.04653567735263702,
+      "Growth": 1.8125,
+      "Priority": null,
+      "Demand": null,
+      "Effect": 18.461406518010293,
+      "RecentPP": 6.926795030213308,
+      "Coverage": "Unscored",
+      "AllUnits": 967
+    },
+    {
+      "Region": "Nagaland",
+      "Units": 18,
+      "Added": 9,
+      "Adoption": 0.0027293404094010615,
+      "Growth": 1.0,
+      "Priority": null,
+      "Demand": null,
+      "Effect": 8.109148475254123,
+      "RecentPP": -0.2132486388384755,
+      "Coverage": "Unscored",
+      "AllUnits": 6595
+    },
+    {
+      "Region": "Sikkim",
+      "Units": 9,
+      "Added": 8,
+      "Adoption": 0.001394700139470014,
+      "Growth": 8.0,
+      "Priority": null,
+      "Demand": null,
+      "Effect": 7.89256907499571,
+      "RecentPP": 0.011757072684601855,
+      "Coverage": "Unscored",
+      "AllUnits": 6453
+    },
+    {
+      "Region": "Ladakh",
+      "Units": 0,
+      "Added": -4,
+      "Adoption": 0.0,
+      "Growth": -1.0,
+      "Priority": null,
+      "Demand": null,
+      "Effect": -2.2844733984799133,
+      "RecentPP": 0.13071895424836602,
+      "Coverage": "Unscored",
+      "AllUnits": 526
+    },
+    {
+      "Region": "Meghalaya",
+      "Units": 205,
+      "Added": -15,
+      "Adoption": 0.008145911149964238,
+      "Growth": -0.06818181818181818,
+      "Priority": null,
+      "Demand": null,
+      "Effect": -42.08885616102111,
+      "RecentPP": -0.6175988651823464,
+      "Coverage": "Unscored",
+      "AllUnits": 25166
+    },
+    {
+      "Region": "Dadra & Nagar Haveli and Daman & Diu",
+      "Units": 183,
+      "Added": -43,
+      "Adoption": 0.012433754586220954,
+      "Growth": -0.1902654867256637,
+      "Priority": null,
+      "Demand": null,
+      "Effect": -83.2292300304146,
+      "RecentPP": 0.6435642121498519,
+      "Coverage": "Unscored",
+      "AllUnits": 14718
+    },
+    {
+      "Region": "Chandigarh",
+      "Units": 1548,
+      "Added": -121,
+      "Adoption": 0.05772888308782398,
+      "Growth": -0.07249850209706411,
+      "Priority": null,
+      "Demand": null,
+      "Effect": -456.22010747872815,
+      "RecentPP": -0.7511909962994867,
+      "Coverage": "Unscored",
+      "AllUnits": 26815
+    },
+    {
+      "Region": "Himachal Pradesh",
+      "Units": 1033,
+      "Added": -317,
+      "Adoption": 0.011636420983857705,
+      "Growth": -0.2348148148148148,
+      "Priority": null,
+      "Demand": null,
+      "Effect": -477.0112138699191,
+      "RecentPP": 0.45489372210781376,
+      "Coverage": "Unscored",
+      "AllUnits": 88773
+    },
+    {
+      "Region": "Goa",
+      "Units": 7970,
+      "Added": -709,
+      "Adoption": 0.1324976725628408,
+      "Growth": -0.08169143910588778,
+      "Priority": null,
+      "Demand": null,
+      "Effect": -1432.2369743358847,
+      "RecentPP": 4.501702905587312,
+      "Coverage": "Unscored",
+      "AllUnits": 60152
+    },
+    {
+      "Region": "Haryana",
+      "Units": 14326,
+      "Added": -3965,
+      "Adoption": 0.02309486692965303,
+      "Growth": -0.21677327647476902,
+      "Priority": 14,
+      "Demand": 16,
+      "Effect": -6027.881661231124,
+      "RecentPP": 0.41009128253808314,
+      "Coverage": "Scored",
+      "AllUnits": 620311
+    }
+  ],
+  "Riders": [
+    {
+      "Years": 3,
+      "Km": 3000,
+      "Cash": -7387.506684491978,
+      "Half": -4887.506684491978,
+      "FullSupport": -2387.5066844919784,
+      "Parity": 4377.196163388699,
+      "Profile": "3y / 3,000 km",
+      "OrderKey": 303000
+    },
+    {
+      "Years": 3,
+      "Km": 8000,
+      "Cash": 19433.31550802142,
+      "Half": 21933.31550802142,
+      "FullSupport": 24433.31550802142,
+      "Parity": 4377.196163388699,
+      "Profile": "3y / 8,000 km",
+      "OrderKey": 308000
+    },
+    {
+      "Years": 3,
+      "Km": 18000,
+      "Cash": 73074.9598930481,
+      "Half": 75574.9598930481,
+      "FullSupport": 78074.9598930481,
+      "Parity": 4377.196163388699,
+      "Profile": "3y / 18,000 km",
+      "OrderKey": 318000
+    },
+    {
+      "Years": 5,
+      "Km": 3000,
+      "Cash": 3340.822192513355,
+      "Half": 5840.822192513355,
+      "FullSupport": 8340.822192513355,
+      "Parity": 2626.317698033219,
+      "Profile": "5y / 3,000 km",
+      "OrderKey": 503000
+    },
+    {
+      "Years": 5,
+      "Km": 8000,
+      "Cash": 48042.192513368995,
+      "Half": 50542.192513369024,
+      "FullSupport": 53042.192513369024,
+      "Parity": 2626.317698033219,
+      "Profile": "5y / 8,000 km",
+      "OrderKey": 508000
+    },
+    {
+      "Years": 5,
+      "Km": 18000,
+      "Cash": 137444.93315508022,
+      "Half": 139944.93315508022,
+      "FullSupport": 142444.93315508022,
+      "Parity": 2626.317698033219,
+      "Profile": "5y / 18,000 km",
+      "OrderKey": 518000
+    },
+    {
+      "Years": 8,
+      "Km": 3000,
+      "Cash": 19433.31550802142,
+      "Half": 21933.31550802142,
+      "FullSupport": 24433.31550802142,
+      "Parity": 1641.448561270762,
+      "Profile": "8y / 3,000 km",
+      "OrderKey": 803000
+    },
+    {
+      "Years": 8,
+      "Km": 8000,
+      "Cash": 90955.50802139039,
+      "Half": 93455.50802139039,
+      "FullSupport": 95955.50802139039,
+      "Parity": 1641.448561270762,
+      "Profile": "8y / 8,000 km",
+      "OrderKey": 808000
+    },
+    {
+      "Years": 8,
+      "Km": 18000,
+      "Cash": 233999.8930481284,
+      "Half": 236499.8930481284,
+      "FullSupport": 238999.8930481284,
+      "Parity": 1641.448561270762,
+      "Profile": "8y / 18,000 km",
+      "OrderKey": 818000
+    }
+  ],
+  "Quotes": [
+    {
+      "Maker": "Ola Electric",
+      "Model": "S1 X 2",
+      "Showroom": 89999,
+      "ClaimedKm": 108.0,
+      "WarrantyKm": null,
+      "Listed": 102113
+    },
+    {
+      "Maker": "Ather Energy",
+      "Model": "Konarc S 100",
+      "Showroom": 99999,
+      "ClaimedKm": 100.0,
+      "WarrantyKm": 30000.0,
+      "Listed": 107943
+    },
+    {
+      "Maker": "Hero MotoCorp",
+      "Model": "VX2 Go 2.2",
+      "Showroom": 104999,
+      "ClaimedKm": 93.0,
+      "WarrantyKm": 30000.0,
+      "Listed": 115000
+    },
+    {
+      "Maker": "Bajaj Auto",
+      "Model": "Chetak C2501",
+      "Showroom": 99802,
+      "ClaimedKm": 113.0,
+      "WarrantyKm": 50000.0,
+      "Listed": 117581
+    },
+    {
+      "Maker": "TVS Motor",
+      "Model": "iQube 2.3",
+      "Showroom": 113060,
+      "ClaimedKm": 114.0,
+      "WarrantyKm": 30000.0,
+      "Listed": 123768
+    }
+  ],
+  "Manufacturer": [
+    {
+      "Maker": "Ola Electric"
+    },
+    {
+      "Maker": "Ather Energy"
+    },
+    {
+      "Maker": "Hero MotoCorp"
+    },
+    {
+      "Maker": "Bajaj Auto"
+    },
+    {
+      "Maker": "TVS Motor"
+    }
+  ],
+  "Monthly": [
+    {
+      "FY": "FY23",
+      "Period": "2022-04",
+      "Units": 56125,
+      "AllUnits": 1374980
+    },
+    {
+      "FY": "FY23",
+      "Period": "2022-05",
+      "Units": 44523,
+      "AllUnits": 1413617
+    },
+    {
+      "FY": "FY23",
+      "Period": "2022-06",
+      "Units": 46531,
+      "AllUnits": 1277214
+    },
+    {
+      "FY": "FY23",
+      "Period": "2022-07",
+      "Units": 48693,
+      "AllUnits": 1183805
+    },
+    {
+      "FY": "FY23",
+      "Period": "2022-08",
+      "Units": 54862,
+      "AllUnits": 1225706
+    },
+    {
+      "FY": "FY23",
+      "Period": "2022-09",
+      "Units": 56197,
+      "AllUnits": 1128414
+    },
+    {
+      "FY": "FY23",
+      "Period": "2022-10",
+      "Units": 80009,
+      "AllUnits": 1778696
+    },
+    {
+      "FY": "FY23",
+      "Period": "2022-11",
+      "Units": 80385,
+      "AllUnits": 1925070
+    },
+    {
+      "FY": "FY23",
+      "Period": "2022-12",
+      "Units": 67870,
+      "AllUnits": 1188906
+    },
+    {
+      "FY": "FY23",
+      "Period": "2023-01",
+      "Units": 67826,
+      "AllUnits": 1321421
+    },
+    {
+      "FY": "FY23",
+      "Period": "2023-02",
+      "Units": 69177,
+      "AllUnits": 1321014
+    },
+    {
+      "FY": "FY23",
+      "Period": "2023-03",
+      "Units": 89616,
+      "AllUnits": 1501293
+    },
+    {
+      "FY": "FY24",
+      "Period": "2023-04",
+      "Units": 70249,
+      "AllUnits": 1280492
+    },
+    {
+      "FY": "FY24",
+      "Period": "2023-05",
+      "Units": 111361,
+      "AllUnits": 1546765
+    },
+    {
+      "FY": "FY24",
+      "Period": "2023-06",
+      "Units": 47925,
+      "AllUnits": 1363368
+    },
+    {
+      "FY": "FY24",
+      "Period": "2023-07",
+      "Units": 57261,
+      "AllUnits": 1280651
+    },
+    {
+      "FY": "FY24",
+      "Period": "2023-08",
+      "Units": 65889,
+      "AllUnits": 1316089
+    },
+    {
+      "FY": "FY24",
+      "Period": "2023-09",
+      "Units": 67026,
+      "AllUnits": 1367571
+    },
+    {
+      "FY": "FY24",
+      "Period": "2023-10",
+      "Units": 78228,
+      "AllUnits": 1564078
+    },
+    {
+      "FY": "FY24",
+      "Period": "2023-11",
+      "Units": 96238,
+      "AllUnits": 2324981
+    },
+    {
+      "FY": "FY24",
+      "Period": "2023-12",
+      "Units": 80942,
+      "AllUnits": 1520054
+    },
+    {
+      "FY": "FY24",
+      "Period": "2024-01",
+      "Units": 86654,
+      "AllUnits": 1526284
+    },
+    {
+      "FY": "FY24",
+      "Period": "2024-02",
+      "Units": 89264,
+      "AllUnits": 1507370
+    },
+    {
+      "FY": "FY24",
+      "Period": "2024-03",
+      "Units": 149437,
+      "AllUnits": 1595717
+    },
+    {
+      "FY": "FY25",
+      "Period": "2024-04",
+      "Units": 67496,
+      "AllUnits": 1701257
+    },
+    {
+      "FY": "FY25",
+      "Period": "2024-05",
+      "Units": 81458,
+      "AllUnits": 1598512
+    },
+    {
+      "FY": "FY25",
+      "Period": "2024-06",
+      "Units": 85085,
+      "AllUnits": 1436660
+    },
+    {
+      "FY": "FY25",
+      "Period": "2024-07",
+      "Units": 115897,
+      "AllUnits": 1514758
+    },
+    {
+      "FY": "FY25",
+      "Period": "2024-08",
+      "Units": 93425,
+      "AllUnits": 1397305
+    },
+    {
+      "FY": "FY25",
+      "Period": "2024-09",
+      "Units": 96082,
+      "AllUnits": 1262268
+    },
+    {
+      "FY": "FY25",
+      "Period": "2024-10",
+      "Units": 144984,
+      "AllUnits": 2136020
+    },
+    {
+      "FY": "FY25",
+      "Period": "2024-11",
+      "Units": 126978,
+      "AllUnits": 2714120
+    },
+    {
+      "FY": "FY25",
+      "Period": "2024-12",
+      "Units": 77946,
+      "AllUnits": 1257594
+    },
+    {
+      "FY": "FY25",
+      "Period": "2025-01",
+      "Units": 102521,
+      "AllUnits": 1591486
+    },
+    {
+      "FY": "FY25",
+      "Period": "2025-02",
+      "Units": 80541,
+      "AllUnits": 1410694
+    },
+    {
+      "FY": "FY25",
+      "Period": "2025-03",
+      "Units": 138459,
+      "AllUnits": 1570978
+    },
+    {
+      "FY": "FY26",
+      "Period": "2025-04",
+      "Units": 96457,
+      "AllUnits": 1750266
+    },
+    {
+      "FY": "FY26",
+      "Period": "2025-05",
+      "Units": 104897,
+      "AllUnits": 1715569
+    },
+    {
+      "FY": "FY26",
+      "Period": "2025-06",
+      "Units": 110722,
+      "AllUnits": 1508377
+    },
+    {
+      "FY": "FY26",
+      "Period": "2025-07",
+      "Units": 108513,
+      "AllUnits": 1417763
+    },
+    {
+      "FY": "FY26",
+      "Period": "2025-08",
+      "Units": 109674,
+      "AllUnits": 1432520
+    },
+    {
+      "FY": "FY26",
+      "Period": "2025-09",
+      "Units": 109880,
+      "AllUnits": 1345126
+    },
+    {
+      "FY": "FY26",
+      "Period": "2025-10",
+      "Units": 150889,
+      "AllUnits": 3239863
+    },
+    {
+      "FY": "FY26",
+      "Period": "2025-11",
+      "Units": 124907,
+      "AllUnits": 2644170
+    },
+    {
+      "FY": "FY26",
+      "Period": "2025-12",
+      "Units": 104743,
+      "AllUnits": 1391410
+    },
+    {
+      "FY": "FY26",
+      "Period": "2026-01",
+      "Units": 129274,
+      "AllUnits": 1922732
+    },
+    {
+      "FY": "FY26",
+      "Period": "2026-02",
+      "Units": 118427,
+      "AllUnits": 1769053
+    },
+    {
+      "FY": "FY26",
+      "Period": "2026-03",
+      "Units": 199431,
+      "AllUnits": 2026499
+    }
+  ],
+  "Horizon": [
+    {
+      "Elapsed": 0
+    },
+    {
+      "Elapsed": 1
+    },
+    {
+      "Elapsed": 2
+    },
+    {
+      "Elapsed": 3
+    },
+    {
+      "Elapsed": 4
+    },
+    {
+      "Elapsed": 5
+    },
+    {
+      "Elapsed": 6
+    },
+    {
+      "Elapsed": 7
+    },
+    {
+      "Elapsed": 8
+    }
+  ]
+}

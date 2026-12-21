@@ -1,0 +1,24 @@
+﻿domain,kpi,calculation,required_data,decision_use
+Market,EV penetration,E2W registrations ÷ all 2W registrations,"Registrations by fuel, geography, month and coverage",Distinguish local EV adoption from overall volume.
+Market,Registration growth,Current E2W units ÷ comparable prior-year units − 1,"Matched region, month, registration universe and vintage",Detect growth without mixing seasonal periods.
+Market,Market share,Entrant registrations ÷ same-market E2W registrations,"Manufacturer mapping, geography, date and total E2W",Track competitive gains after launch.
+Market,Competitor pricing,Median matched on-road quotes by variant and own price less benchmark,"Dated city, battery, fees, incentives, discount and options",Identify a premium buyers must justify.
+Customer,Lead to ride,Distinct leads completing ride ÷ eligible leads,"Lead ID, eligibility, source, ride date and cohort",Locate access or trust barriers.
+Customer,Ride to purchase,Retained paid buyers after ride ÷ unique riders,"Ride, order, delivery, return and refund IDs",Verify conversion after the return window.
+Customer,Cancellation rate,Orders cancelled before delivery ÷ confirmed orders,"Order, cancellation date and reason",Detect price surprises or delivery friction.
+Customer,Acquisition cost,Attributable acquisition spend ÷ new retained customers,"Channel spend, attribution rule and buyer IDs",Test channel economics. Deduct once.
+Customer,Satisfaction,Mean score on fixed scale with response rate,"Survey score, invitation, event and date",Identify weak handover or repair experience.
+Customer,Charging access,Verified reliable charging ÷ assessed target shoppers,"Parking, permission, socket check, availability and cost",Quantify the reachable segment.
+Product,Real-world range,Median and low percentile of km per matched charge window,"Trip km, start and end charge, route, load and temperature",Check long routine days and reserve.
+Product,Energy intensity,"1,000 × wall kWh ÷ matched km","Metered input, odometer and comparable charge state",Recalculate actual customer energy spend.
+Product,Vehicle uptime,Available hours ÷ scheduled use hours,"Vehicle ID, schedule, outage start and release",Measure actual lost use.
+Product,Failure rate,"Confirmed incidents × 1,000 ÷ fleet km","Failure ID, vehicle, severity and exposure km",Spot recurring faults. Escalate safety separately.
+Product,Warranty frequency,Distinct accepted claims ÷ exposed vehicle-years,"Claim status, coverage start and exit, VIN",Estimate frequency while cohorts mature.
+Product,Repair turnaround,Median and 90th percentile hours to ready for collection,"Open and ready timestamps, parts waits and open backlog",Check slow repairs hidden by averages.
+Finance,Net revenue per unit,Recognised net vehicle revenue ÷ retained units,"Invoices, credits, pass-throughs, delivery and returns",Measure what reaches the OEM.
+Finance,Contribution,"Net receipts less incremental costs, per unit and as % of net sales","Build, variable channel, freight, claims, service and CAC",Test whether more sales fund fixed costs.
+Finance,Gross margin,"Net sales less cost of sales, divided by net sales",Revenue and consistently classified cost ledger,Separate production economics from selling costs.
+Finance,Warranty cost per unit,"Cohort claims paid plus remaining expected cost, per covered delivery","Claim payments, open estimates, reserve and recoveries",Fund future liability without double counting.
+Finance,Operating working capital,Inventory plus trade receivables less trade payables,"Dated balances, settlement terms and ageing",Quantify funding tied up in growth.
+Finance,Cash burn,Operating and investment payments less related receipts per month,"Cash ledger, capex and funding exclusions",Identify financing pressure before cash runs out.
+Finance,Break-even volume,"Fixed operating costs ÷ positive weighted unit contribution, rounded up","Same period, mix, capacity steps and channel costs",Compare feasible volume with paid demand.

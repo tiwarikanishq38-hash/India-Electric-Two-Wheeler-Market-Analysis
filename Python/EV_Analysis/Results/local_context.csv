@@ -1,0 +1,6 @@
+﻿id,city,petrol_inr_l,petrol_date,fuel_source,domestic_average_inr_kwh,tariff_effective,power_source,model_energy_saving_inr_km,energy_saving_inr_40000km
+KA,Bengaluru,111.68,2026-12-16,E4,7.77,2025-04-01,E6,1.788054813,71522.19251
+KL,Thiruvananthapuram,115.49,2026-12-16,E4,5.03,2025-04-01,E6,1.951500668,78060.02674
+TN,Chennai,107.77,2026-12-16,E5,4.95,2025-07-01,E6,1.812316176,72492.64706
+MH,Mumbai BEST,111.21,2026-12-16,E5,5.86,2025-04-01,E6,1.844528743,73781.14973
+UP,Lucknow,102.23,2026-12-16,E4,6.93,2025-11-29,E6,1.642977941,65719.11765
